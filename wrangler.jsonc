@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "abdeen-dev",
+  "account_id": "5066c7b87b14cacd85077043db05ef6e",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    // The static export from `bun run build`.
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Only the API invokes the Worker; every other request is a static asset.
+    "run_worker_first": ["/api/*"],
+    // Unmatched paths get out/404.html with status 404.
+    "not_found_handling": "404-page",
+    // /tools serves tools.html; /tools.html redirects to /tools.
+    "html_handling": "drop-trailing-slash"
+  },
+  "routes": [{ "pattern": "abdeen.dev", "custom_domain": true }],
+  // The custom domain is the only public entry point.
+  "workers_dev": false,
+  "preview_urls": false
+}

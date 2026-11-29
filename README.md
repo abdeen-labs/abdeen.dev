@@ -2,7 +2,7 @@
 
 Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts project pages, releases, and browser tools.
 
-Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript. Deployed on Vercel. The interface implements **Redline**, the shared Abdeen brand system, with the canonical Void, Surface, Border, Mist, and Accent anchors and the official Iconoir React package.
+Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface implements **Redline**, the shared Abdeen brand system, with the canonical Void, Surface, Border, Mist, and Accent anchors and the official Iconoir React package.
 
 `src/lib/brand.ts` holds the brand copy used across the site.
 
@@ -14,8 +14,19 @@ This project uses [Bun](https://bun.sh):
 bun install
 bun run dev      # dev server at http://localhost:3000
 bun run lint     # eslint
-bun run build    # production build
+bun test         # unit tests
+bun run build    # static export to out/
+npx wrangler dev # serves out/ and the Worker locally (http://localhost:8787)
 ```
+
+## Hosting
+
+The site deploys to Cloudflare Workers through Workers Builds on every push to `main`: the build command is `bun run build` and the deploy command is `npx wrangler deploy`. `wrangler.jsonc` serves `out/` as static assets on the `abdeen.dev` custom domain.
+
+- Pages, scripts, fonts, and data are static assets. Unmatched paths get `out/404.html` with status 404, and paths never end in a slash.
+- Only `/api/*` runs the Worker in `worker/`, which hosts the CoverQuad cover-art proxy (`/api/cover-proxy`). It fetches allowlisted Cover Art Archive and Internet Archive images and caches them at the edge for a day.
+- `public/_headers` sets the security headers and long-lived caching for hashed build output and `/data/`; `public/_redirects` holds the permanent redirects.
+- `scripts/prune-not-found.ts` runs after `next build` and removes pages that render the 404 UI (retired catalog entries), so they answer with a real 404.
 
 ## Layout
 
@@ -27,6 +38,9 @@ bun run build    # production build
 - `public/fonts/redline/static/` · local font files used by the OG renderer.
 - `public/brand/` · generated Labs assets.
 - `public/data/` · word lists and lookup data fetched by the tools at runtime.
+- `public/_headers`, `public/_redirects` · response headers and redirects for the static assets.
+- `worker/` · the Cloudflare Worker for `/api/*` and its upstream allowlist.
+- `scripts/` · build steps that run after `next build`.
 
 The live interface mark `عابدين` is set in Aref Ruqaa 700. Standalone SVG exports, the favicon, and the OG renderer derive from the canonical Seal geometry.
 

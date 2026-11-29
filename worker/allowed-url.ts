@@ -1,5 +1,5 @@
-// Upstream allowlist for the cover-art proxy. Kept out of route.ts so it can
-// be unit-tested (Next only permits handler exports from a route file).
+// Upstream allowlist for the cover-art proxy (cover-proxy.ts). A module of
+// its own so bun can unit-test it outside the Workers runtime.
 
 const ALLOWED_HOSTS = ['coverartarchive.org', 'archive.org'];
 // Internet Archive image servers look like ia800123.us.archive.org — anchor

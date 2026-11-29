@@ -12,6 +12,8 @@ import { MARK, SEAL_KEY, SEAL_KEY_MARK } from '@/lib/seal-geometry';
  * (Satori cannot ingest variable TTFs).
  */
 
+// Rendered once at build time for the static export.
+export const dynamic = 'force-static';
 export const alt = 'Abdeen Labs · Private software. Clear boundaries.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';

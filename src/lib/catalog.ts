@@ -298,6 +298,13 @@ export function entryEnabled(href: string): boolean {
   return !!entry && isLive(entry);
 }
 
+/** On-site routes of retired entries. Their pages render the 404 UI, which a
+ *  static host would serve with status 200, so scripts/prune-not-found.ts
+ *  drops them from the export and the host's 404 page answers instead. */
+export const retiredRoutes: string[] = [...allApps, ...allTools]
+  .filter((entry) => !entry.external && !isLive(entry))
+  .map((entry) => entry.href);
+
 /**
  * Tools related to `currentHref`, in catalog order starting just after the
  * current tool (wrapping around), so every page cross-links a different trio.

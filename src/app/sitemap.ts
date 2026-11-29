@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { apps, tools } from '@/lib/catalog';
 
+// Rendered once at build time for the static export.
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://abdeen.dev';
   const lastModified = new Date().toISOString().split('T')[0];

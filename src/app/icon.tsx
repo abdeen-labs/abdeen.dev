@@ -12,6 +12,8 @@ import { MARK } from '@/lib/seal-geometry';
  * masks have 2px of breathing room on every edge.
  */
 
+// Rendered once at build time for the static export.
+export const dynamic = 'force-static';
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 

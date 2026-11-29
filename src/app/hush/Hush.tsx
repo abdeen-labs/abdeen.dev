@@ -15,7 +15,7 @@ const mixSteps = [
     mode: "Generate",
     label: "Noise & tones",
     detail: "Synthesize white, pink, brown, and gray noise—plus binaural, isochronic, and monaural beats—on the fly.",
-    src: "/hush/screen-2.png",
+    src: "/hush/screen-2.webp",
     alt: "Hush sound picker with imported audio and real-time noise generators",
   },
   {
@@ -23,7 +23,7 @@ const mixSteps = [
     mode: "Layer",
     label: "Build your mix",
     detail: "Combine up to six tracks with independent volume sliders and a fade-out focus timer.",
-    src: "/hush/screen-1.png",
+    src: "/hush/screen-1.webp",
     alt: "Hush scene picker playing the Calm mix with pink noise and morning birdsong",
   },
   {
@@ -31,7 +31,7 @@ const mixSteps = [
     mode: "Listen",
     label: "80+ offline ambiences",
     detail: "Rainstorms, crackly fires, ocean waves, birdsong, coffee shops, trains, forests, and more—all bundled for offline play.",
-    src: "/hush/screen-3.png",
+    src: "/hush/screen-3.webp",
     alt: "Hush ambient library with rain, ocean, fire, nature, and city categories",
   },
 ];

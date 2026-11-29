@@ -1,0 +1,10 @@
+# Redirects for static assets on Cloudflare Workers. They run before asset
+# lookup; /api/* goes to the Worker and never reaches these rules.
+
+# Frost 2.2.1 and 2.2.2 poll this address for updates. The feed lives on
+# the update host now; keep this for as long as those builds exist.
+/frost/appcast.xml https://updates.abdeen.industries/frost/appcast.xml 308
+
+# Hush's policy is folded into the unified studio policy. The URL stays
+# live because it is the privacy-policy link registered with the App Store.
+/hush/privacy /privacy 308
