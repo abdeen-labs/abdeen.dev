@@ -21,7 +21,7 @@ const siteEntry: PrivacyEntry = {
   privacy: {
     kind: "exception",
     summary:
-      "We run a self-hosted Umami instance at stats.abdeen.industries to see basic, anonymous page views, link clicks, and performance metrics. There are no cookies, no cross-site tracking, and no ad networks. On the Frost page, your browser also asks GitHub's API for the latest release.",
+      "We run a self-hosted Umami instance at stats.abdeen.industries to see basic, anonymous page views, link clicks, and performance metrics. There are no cookies, no cross-site tracking, and no ad networks.",
   },
 };
 
@@ -29,8 +29,9 @@ const privacyEntries = [siteEntry, ...apps, ...tools].filter(
   (entry): entry is PrivacyEntry => Boolean(entry.privacy),
 );
 
-/** The anchor each entry's own page links to: its route for site pages, its
- *  title for apps hosted elsewhere (espalier.abdeen.dev → #espalier). */
+/** The anchor each entry's own page links to: its route for pages of this
+ *  site, its title for apps on their own sites (espalier.abdeen.dev →
+ *  #espalier). */
 const slugOf = (entry: PrivacyEntry) =>
   entry.href === "/privacy"
     ? "site"

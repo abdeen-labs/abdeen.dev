@@ -26,6 +26,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.7 },
     { url: `${base}/about`, lastModified, changeFrequency: 'yearly', priority: 0.6 },
     ...catalogUrls,
-    { url: `${base}/hush/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

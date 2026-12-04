@@ -1753,44 +1753,6 @@ a.chip:focus-visible {
   color: var(--ink-primary);
 }
 
-/* ─── Feature grid — one machined panel, hairline-divided ────────── */
-
-/* A hairline gap-grid: the panel takes the radius and clips, so the cells
-   stay square and the 1px gap cannot show through a corner notch. */
-.feature-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-plate);
-  overflow: hidden;
-}
-
-.feature-cell {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-5) var(--space-6);
-  background: var(--surface-card);
-  transition: background var(--duration-hover) var(--ease-flat);
-}
-
-.feature-cell:hover {
-  background: var(--surface-raised);
-}
-
-.feature-cell:hover .index-num {
-  color: var(--signal-link);
-}
-
-/* Odd cell counts at the two-column breakpoint would expose the grid
-   background as a slab; stretch the last cell instead. */
-@media (min-width: 640px) and (max-width: 1023.98px) {
-  .feature-grid > .feature-cell:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ─── Related index — tool-to-tool navigation ────────────────────── */
 
 /* A plate divided by internal rules; it clips so the rows cannot square

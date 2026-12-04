@@ -1,6 +1,6 @@
 # abdeen.dev
 
-Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts project pages, releases, and browser tools.
+Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts the project index, the privacy policy, and browser tools; each app has its own site at `<app>.abdeen.dev`.
 
 Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface implements **Redline**, the shared Abdeen brand system, with the canonical Void, Surface, Border, Mist, and Accent anchors and the official Iconoir React package.
 
@@ -25,13 +25,13 @@ The site deploys to Cloudflare Workers through Workers Builds on every push to `
 
 - Pages, scripts, fonts, and data are static assets. Unmatched paths get `out/404.html` with status 404, and paths never end in a slash.
 - Only `/api/*` runs the Worker in `worker/`, which hosts the CoverQuad cover-art proxy (`/api/cover-proxy`). It fetches allowlisted Cover Art Archive and Internet Archive images and caches them at the edge for a day.
-- `public/_headers` sets the security headers and long-lived caching for hashed build output and `/data/`; `public/_redirects` holds the permanent redirects.
+- `public/_headers` sets the security headers and long-lived caching for hashed build output and `/data/`; `public/_redirects` holds the permanent redirects, including each app's address on this site (`/frost`, `/hush`, …) to the app's own site.
 - `scripts/prune-not-found.ts` runs after `next build` and removes pages that render the 404 UI (retired catalog entries), so they answer with a real 404.
 
 ## Layout
 
 - `src/app/` · routes. Each browser tool is a folder with a `page.tsx` (metadata + shell) and one client component.
-- `src/components/` · shared UI (tool page shell, Seal, section header, fade-in wrapper).
+- `src/components/` · shared UI (tool page shell, Seal, catalog link, icons).
 - `src/lib/catalog.ts` · the single index of apps and tools that drives the homepage, footer, and cross-links.
 - `src/app/globals.css` · Redline role tokens, site layouts, and shared tool controls.
 - `src/app/font-files/` · canonical local webfonts loaded through `next/font/local`.

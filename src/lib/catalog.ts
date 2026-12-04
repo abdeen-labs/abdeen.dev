@@ -2,10 +2,11 @@
  * Single source of truth for everything the site indexes: native apps and
  * browser tools. The homepage index, the /projects index, the ToolPageShell
  * "Related tools" strip, the sitemap, and the layout JSON-LD all render from
- * these arrays, so an entry added here appears everywhere at once. Set
- * `status: "retired"` to pull an entry from every live surface; it keeps its
- * row on /projects, and the route's page.tsx reads the same flag via
- * entryEnabled() to 404 itself.
+ * these arrays, so an entry added here appears everywhere at once. Apps
+ * live on their own sites (`https://<app>.abdeen.dev`), so their entries are
+ * external links; tools are routes of this site. Set `status: "retired"` to
+ * pull an entry from every live surface; it keeps its row on /projects, and
+ * the route's page.tsx reads the same flag via entryEnabled() to 404 itself.
  *
  * Copy stays specific: what the product does, where it runs when useful,
  * and what happens to the user's data.
@@ -50,20 +51,13 @@ const allApps: CatalogEntry[] = [
     title: "Encore",
     description:
       "Local voice AI for the Mac. Text to speech, voice cloning, voice design, voice changing, multi-speaker scripts, and transcription, all on your own machine.",
-    href: "/encore",
+    href: "https://encore.abdeen.dev",
     meta: "macOS",
+    external: true,
     privacy: {
       kind: "clarification",
       summary:
         "Encore runs entirely on your Mac, with no account and no cloud. Nothing you type, record, or generate leaves your computer. Encore goes online for two things only: Hugging Face, to download the models you pick and, if you add a token for a gated model, to check that it works; and updates.abdeen.industries, to check for new versions of Encore. It asks before checking for updates automatically, and the check sends only Encore's version. Its optional local API, off until you turn it on, accepts connections only from apps on your Mac and refuses requests from web pages. Encore sends nothing those apps give it anywhere else; what an app does with the results is up to that app.",
-    },
-    sitemapPriority: 0.9,
-    schema: {
-      type: "SoftwareApplication",
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "macOS",
-      description:
-        "Local voice AI for macOS. Text to speech, voice cloning, voice design, voice changing, multi-speaker scripts, and transcription on the device.",
     },
   },
   {
@@ -83,71 +77,43 @@ const allApps: CatalogEntry[] = [
     title: "Pocketful",
     description:
       "Create Apple Wallet passes with an AI agent and send them to your iPhone through Hark.",
-    href: "/pocketful",
+    href: "https://pocketful.abdeen.dev",
     meta: "Apple Wallet",
+    external: true,
     privacy: {
       kind: "exception",
       summary:
         "Your agent or script sends pass specs and images to your own Pocketful server. One-time download links stay in memory and expire after 15 minutes by default; updatable passes are stored locally in SQLite. If you use Hark for delivery, the download link goes through your Hark server and Apple's push network (APNs). Whatever AI client you use to prompt the pass has its own privacy policy.",
-    },
-    sitemapPriority: 0.9,
-    schema: {
-      type: "SoftwareApplication",
-      applicationCategory: "DesignApplication",
-      operatingSystem: "macOS, Linux",
-      description:
-        "Apple Wallet pass signing with MCP and REST APIs, artwork rendering, optional Hark delivery, and over-the-air updates.",
     },
   },
   {
     title: "Hark",
     description:
       "Send notifications, Live Activities, questions, and Wallet passes to your iPhone through webhooks, REST, or MCP.",
-    href: "/hark",
+    href: "https://hark.abdeen.dev",
     meta: "iOS",
+    external: true,
     privacy: {
       kind: "clarification",
       summary:
         "Hark is entirely self-hosted—Abdeen Labs doesn't run a central Hark server. Your message history and replies stay in your own Postgres database, and notifications travel directly through Apple's push network (APNs) to your devices; Wallet notifications include a pass download link. Connected API and MCP tokens can only read data within their scope, and webhook callbacks send replies only to the URLs you configure.",
-    },
-    sitemapPriority: 0.9,
-    schema: {
-      type: "SoftwareApplication",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "iOS, macOS, Linux",
-      description:
-        "iPhone notifications through webhooks, REST, or MCP. Delivers notifications, Live Activities, questions, and Wallet passes.",
     },
   },
   {
     title: "Frost",
     description:
       "Input locker for macOS. Freezes the keyboard, mouse, and trackpad while the screen stays visible. Unlocks with Touch ID.",
-    href: "/frost",
+    href: "https://frost.abdeen.dev",
     meta: "macOS",
-    sitemapPriority: 0.9,
-    schema: {
-      type: "SoftwareApplication",
-      applicationCategory: "UtilityApplication",
-      operatingSystem: "macOS",
-      description:
-        "Input locker for macOS. Freezes keyboard, mouse, and trackpad while the screen stays visible. Unlocks with Touch ID.",
-    },
+    external: true,
   },
   {
     title: "Hush",
     description:
       "Sound studio for iOS. Generates real-time noise and binaural beats, and layers 80+ recorded ambiences into one mix.",
-    href: "/hush",
+    href: "https://hush.abdeen.dev",
     meta: "iOS",
-    sitemapPriority: 0.9,
-    schema: {
-      type: "MobileApplication",
-      applicationCategory: "UtilityApplication",
-      operatingSystem: "iOS",
-      description:
-        "Focus sounds for iOS. Noise generators, binaural beats, and 80+ recorded ambiences, layered on the device.",
-    },
+    external: true,
   },
   {
     title: "SafeStay Scanner",

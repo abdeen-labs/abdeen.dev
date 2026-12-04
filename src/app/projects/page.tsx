@@ -15,7 +15,7 @@ const CURTAIN_EDGE = "M58 0C52 28 45 56 40 76C36 94 30 112 26 130";
 const CURTAIN_FOLDS = "M20 0C20 30 26 58 38 76M40 0C38 30 36 56 39 76M37 82C33 100 22 116 12 130";
 
 function ProjectMark({ href }: { href: string }) {
-  if (href === "/encore") {
+  if (href === "https://encore.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markEncore}`} aria-hidden="true">
         <svg viewBox="0 0 218 130">
@@ -40,7 +40,7 @@ function ProjectMark({ href }: { href: string }) {
     );
   }
 
-  if (href === "/pocketful") {
+  if (href === "https://pocketful.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markPocketful}`} aria-hidden="true">
         <span />
@@ -50,7 +50,7 @@ function ProjectMark({ href }: { href: string }) {
     );
   }
 
-  if (href === "/hark") {
+  if (href === "https://hark.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markHark}`} aria-hidden="true">
         <span />
@@ -60,7 +60,7 @@ function ProjectMark({ href }: { href: string }) {
     );
   }
 
-  if (href === "/frost") {
+  if (href === "https://frost.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markFrost}`} aria-hidden="true">
         <span />
@@ -69,7 +69,7 @@ function ProjectMark({ href }: { href: string }) {
     );
   }
 
-  if (href === "/hush") {
+  if (href === "https://hush.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markHush}`} aria-hidden="true">
         <span />

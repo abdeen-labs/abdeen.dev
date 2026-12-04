@@ -2,9 +2,25 @@
 # lookup; /api/* goes to the Worker and never reaches these rules.
 
 # Frost 2.2.1 and 2.2.2 poll this address for updates. The feed lives on
-# the update host now; keep this for as long as those builds exist.
+# the update host; keep this for as long as those builds exist.
 /frost/appcast.xml https://updates.abdeen.industries/frost/appcast.xml 308
 
-# Hush's policy is folded into the unified studio policy. The URL stays
-# live because it is the privacy-policy link registered with the App Store.
+# Hush's policy is part of the studio policy. The URL stays live because it
+# is the privacy-policy link registered with the App Store.
 /hush/privacy /privacy 308
+
+# Each app has its own site. Its address on this site stays live for the
+# links already published: store listings, package metadata, older posts.
+# Asset lookup would have dropped a trailing slash; a rule has to name it.
+/encore https://encore.abdeen.dev/ 308
+/encore/ https://encore.abdeen.dev/ 308
+/frost https://frost.abdeen.dev/ 308
+/frost/ https://frost.abdeen.dev/ 308
+/hark https://hark.abdeen.dev/ 308
+/hark/ https://hark.abdeen.dev/ 308
+/hush https://hush.abdeen.dev/ 308
+/hush/ https://hush.abdeen.dev/ 308
+/hush/terms https://hush.abdeen.dev/terms 308
+/hush/terms/ https://hush.abdeen.dev/terms 308
+/pocketful https://pocketful.abdeen.dev/ 308
+/pocketful/ https://pocketful.abdeen.dev/ 308
