@@ -2657,6 +2657,7 @@ a:focus-visible [data-icon="arrow-up-right"] {
 
 .privacy-contact { padding-block: clamp(48px, 7vw, 72px); }
 .privacy-contact p { margin-top: 18px; font-size: 18px; color: var(--ink-secondary); }
+.privacy-detail a,
 .privacy-contact a { color: var(--ink-primary); text-decoration-color: var(--signal-link); text-underline-offset: 4px; }
 
 /* Framed aside inside a tool interface. The chip carries the warning;

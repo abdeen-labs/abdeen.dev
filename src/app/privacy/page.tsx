@@ -1,31 +1,32 @@
 import type { Metadata } from "next";
 import { apps, tools, type CatalogEntry } from "@/lib/catalog";
 
+const INTRO =
+  "See where your data stays and what gets sent when you use our sites, apps, and tools.";
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "How the Labs website, apps and tools handle data.",
+  description: INTRO,
   alternates: { canonical: "https://abdeen.dev/privacy" },
 };
 
-const LAST_UPDATED = "November 22, 2026";
+const LAST_UPDATED = "December 4, 2026";
 
-type PrivacyEntry = Pick<CatalogEntry, "title" | "meta" | "href"> & {
-  privacy: NonNullable<CatalogEntry["privacy"]>;
+type PrivacyEntry = Pick<CatalogEntry, "title" | "meta" | "href" | "privacyUrl"> & {
+  privacy: string;
 };
 
-const siteEntry: PrivacyEntry = {
-  title: "abdeen.dev",
-  meta: "Website",
+/** One entry for abdeen.dev and every app's own site: they all count visits
+ *  the same way and collect nothing else. */
+const sitesEntry: PrivacyEntry = {
+  title: "abdeen.dev and our app sites",
+  meta: "Websites",
   href: "/privacy",
-  privacy: {
-    kind: "exception",
-    summary:
-      "We run a self-hosted Umami instance at stats.abdeen.industries to see basic, anonymous page views, link clicks, and performance metrics. There are no cookies, no cross-site tracking, and no ad networks.",
-  },
+  privacy:
+    "Our sites collect only anonymous stats on page views, link clicks, and performance using Umami, which we host at stats.abdeen.industries. We use no cookies, cross-site tracking, or ads.",
 };
 
-const privacyEntries = [siteEntry, ...apps, ...tools].filter(
+const privacyEntries = [sitesEntry, ...apps, ...tools].filter(
   (entry): entry is PrivacyEntry => Boolean(entry.privacy),
 );
 
@@ -39,17 +40,39 @@ const slugOf = (entry: PrivacyEntry) =>
       ? entry.href.slice(1)
       : entry.title.toLowerCase();
 
+/** The entry's paragraph, with its own policy's address made a link. */
+function Summary({ entry }: { entry: PrivacyEntry }) {
+  const address = entry.privacyUrl?.replace(/^https:\/\//, "");
+  if (!entry.privacyUrl || !address || !entry.privacy.includes(address)) {
+    return <p>{entry.privacy}</p>;
+  }
+  const [before, after] = entry.privacy.split(address);
+  return (
+    <p>
+      {before}
+      <a
+        href={entry.privacyUrl}
+        data-umami-event="privacy"
+        data-umami-event-app={entry.title.toLowerCase()}
+      >
+        {address}
+      </a>
+      {after}
+    </p>
+  );
+}
+
 export default function PrivacyPage() {
   return (
     <div className="site-frame site-frame--reading privacy-page">
       <header className="privacy-intro motion-block">
         <h1>Privacy policy</h1>
-        <p>How the Labs website, apps and tools handle data.</p>
+        <p>{INTRO}</p>
         <p className="privacy-updated">Last updated {LAST_UPDATED}</p>
       </header>
 
       <section className="privacy-details" aria-labelledby="privacy-details-title">
-        <h2 id="privacy-details-title">Website and products</h2>
+        <h2 id="privacy-details-title">Websites and products</h2>
         <div className="privacy-details__list">
           {privacyEntries.map((entry, index) => (
             <article
@@ -64,7 +87,7 @@ export default function PrivacyPage() {
                 <h3>{entry.title}</h3>
                 <span className="registry-meta">{entry.meta}</span>
               </div>
-              <p>{entry.privacy.summary}</p>
+              <Summary entry={entry} />
             </article>
           ))}
         </div>

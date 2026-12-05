@@ -35,12 +35,13 @@ export interface CatalogEntry {
   sitemapPriority?: number;
   /** Plain-language boundary shown on the /tools registry. */
   boundary?: string;
-  /** Only exceptions and useful clarifications appear on /privacy. Products
-   *  without an entry are covered by the page's opening privacy promise. */
-  privacy?: {
-    kind: "exception" | "clarification";
-    summary: string;
-  };
+  /** The entry's paragraph on /privacy: where its data lives, then only what
+   *  leaves the device or server. Every app has one; a tool has one only
+   *  when something leaves the browser. */
+  privacy?: string;
+  /** A policy the product keeps on its own site. /privacy links the address
+   *  where the paragraph names it. */
+  privacyUrl?: string;
 }
 
 // Newest first. The homepage's Latest release is the newest live app and its
@@ -54,11 +55,8 @@ const allApps: CatalogEntry[] = [
     href: "https://encore.abdeen.dev",
     meta: "macOS",
     external: true,
-    privacy: {
-      kind: "clarification",
-      summary:
-        "Encore runs entirely on your Mac, with no account and no cloud. Nothing you type, record, or generate leaves your computer. Encore goes online for two things only: Hugging Face, to download the models you pick and, if you add a token for a gated model, to check that it works; and updates.abdeen.industries, to check for new versions of Encore. It asks before checking for updates automatically, and the check sends only Encore's version. Its optional local API, off until you turn it on, accepts connections only from apps on your Mac and refuses requests from web pages. Encore sends nothing those apps give it anywhere else; what an app does with the results is up to that app.",
-    },
+    privacy:
+      "Your work stays on your Mac, with no account needed. Encore connects only to Hugging Face to download the models you choose and check any token you add for a restricted model, and to updates.abdeen.industries to check for updates by sending only Encore’s version.",
   },
   {
     title: "Espalier",
@@ -67,11 +65,8 @@ const allApps: CatalogEntry[] = [
     href: "https://espalier.abdeen.dev",
     meta: "macOS",
     external: true,
-    privacy: {
-      kind: "clarification",
-      summary:
-        "Espalier doesn't require an account or collect analytics, telemetry, or crash reports. Your GitHub tokens, AI API keys, and saved passwords stay in your Mac's login Keychain. Espalier contacts your Git remotes when you fetch, pull, or push, and fetches in the background to keep status current. After you sign in, it connects to GitHub.com or GitHub Enterprise for pull requests, check runs, and notifications. To show profile pictures, it sends the email addresses of commit authors you view to GitHub's avatar service. It sends AI requests only to providers you configure (OpenAI, Anthropic, Azure OpenAI, or a local model), after you approve each provider's first request. Espalier has no AI service of its own and sends no AI requests if you add no provider. Once a day, it contacts updates.abdeen.industries to check for and download signed updates.",
-    },
+    privacy:
+      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic goes to your own remotes, and AI requests go only to a provider you add. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub only adds pull requests, checks and notifications. Espalier checks updates.abdeen.industries once a day.",
   },
   {
     title: "Pocketful",
@@ -80,11 +75,8 @@ const allApps: CatalogEntry[] = [
     href: "https://pocketful.abdeen.dev",
     meta: "Apple Wallet",
     external: true,
-    privacy: {
-      kind: "exception",
-      summary:
-        "Your agent or script sends pass specs and images to your own Pocketful server. One-time download links stay in memory and expire after 15 minutes by default; updatable passes are stored locally in SQLite. If you use Hark for delivery, the download link goes through your Hark server and Apple's push network (APNs). Whatever AI client you use to prompt the pass has its own privacy policy.",
-    },
+    privacy:
+      "Your pass data lives on your own server, and anything you share with an AI client to describe a pass is covered by that client’s privacy policy. If you turn on Hark delivery, the pass description and download link go through your Hark server and Apple’s push network, which also carries pass update notifications.",
   },
   {
     title: "Hark",
@@ -93,11 +85,8 @@ const allApps: CatalogEntry[] = [
     href: "https://hark.abdeen.dev",
     meta: "iOS",
     external: true,
-    privacy: {
-      kind: "clarification",
-      summary:
-        "Hark is entirely self-hosted—Abdeen Labs doesn't run a central Hark server. Your message history and replies stay in your own Postgres database, and notifications travel directly through Apple's push network (APNs) to your devices; Wallet notifications include a pass download link. Connected API and MCP tokens can only read data within their scope, and webhook callbacks send replies only to the URLs you configure.",
-    },
+    privacy:
+      "Your data lives on your own server and database, and Abdeen Labs runs no Hark server. Hark sends notifications to your devices through Apple’s push network and sends replies to the webhook callback URLs you set.",
   },
   {
     title: "Frost",
@@ -106,6 +95,8 @@ const allApps: CatalogEntry[] = [
     href: "https://frost.abdeen.dev",
     meta: "macOS",
     external: true,
+    privacy:
+      "Frost runs on your Mac, collects nothing, and needs no account. It goes online only to check updates.abdeen.industries for updates and download them from GitHub.",
   },
   {
     title: "Hush",
@@ -114,6 +105,8 @@ const allApps: CatalogEntry[] = [
     href: "https://hush.abdeen.dev",
     meta: "iOS",
     external: true,
+    privacy:
+      "Hush works offline without an account or analytics. Everything stays on your device.",
   },
   {
     title: "SafeStay Scanner",
@@ -138,6 +131,9 @@ const allApps: CatalogEntry[] = [
     href: "https://strobefast.app",
     meta: "strobefast.app",
     external: true,
+    privacy:
+      "Strobe has its own privacy policy at strobefast.app/privacy.",
+    privacyUrl: "https://strobefast.app/privacy",
   },
 ];
 
@@ -148,12 +144,9 @@ const allTools: CatalogEntry[] = [
       "Brings back the classic 2×2 album-art playlist cover that Apple killed off. Drop in four covers, get one crisp square PNG.",
     href: "/coverquad",
     meta: "/coverquad",
+    privacy:
+      "CoverQuad runs in your browser, where your uploads and exports stay. Only album searches go online, sending your query to MusicBrainz and fetching covers from the Cover Art Archive through our proxy.",
     boundary: "Covers render locally; archive searches use the site proxy.",
-    privacy: {
-      kind: "exception",
-      summary:
-        "Everything renders locally in your browser. If you search for album art, your query goes to MusicBrainz, and the covers are fetched from the Cover Art Archive through our proxy. Images you upload from your own device and the covers you export never touch our servers.",
-    },
     sitemapPriority: 0.8,
     schema: {
       type: "WebApplication",
