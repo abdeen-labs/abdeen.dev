@@ -1,18 +1,12 @@
 .intro {
   padding: clamp(64px, 9vw, 112px) 36px clamp(52px, 7vw, 80px);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
 }
 
 .intro h1 {
   margin-top: 18px;
   font-size: clamp(64px, 10vw, 120px);
-  letter-spacing: -0.045em;
-  line-height: 0.9;
   text-wrap: balance;
-}
-
-.intro h1 span {
-  color: var(--signal-identity);
 }
 
 .intro p {
@@ -24,12 +18,12 @@
   text-wrap: pretty;
 }
 
+/* Cards on the card coat, divided by the ground between them. */
 .wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  padding: 1px;
-  background: var(--hairline-strong);
+  gap: var(--space-1);
+  padding-block: var(--space-1);
 }
 
 .card {
@@ -40,7 +34,7 @@
   overflow: hidden;
   padding: 28px 32px 32px;
   color: var(--ink-primary);
-  background: var(--surface-page);
+  background: var(--surface-card);
   text-decoration: none;
   transition-property: background-color;
   transition-duration: var(--duration-hover);
@@ -54,7 +48,7 @@
 
 a.card:hover,
 a.card:focus-visible {
-  background: var(--surface-sunken);
+  background: var(--surface-band);
 }
 
 .cardTop {
@@ -85,7 +79,6 @@ a.card:focus-visible {
 
 .cardCopy h2 {
   font-size: clamp(32px, 4vw, 52px);
-  letter-spacing: -0.025em;
   line-height: 1;
   text-wrap: balance;
 }
@@ -113,6 +106,9 @@ a.card:focus-visible {
   text-transform: uppercase;
 }
 
+/* Product drawings. Each app keeps its own drawing; the lines here are
+   construction lines and the rounded corners belong to the objects drawn
+   (a pass, a device, a window), so they stay. */
 .mark {
   position: absolute;
   top: 82px;
@@ -120,7 +116,7 @@ a.card:focus-visible {
   z-index: 1;
   color: var(--signal-identity);
   pointer-events: none;
-  transition-property: transform, opacity;
+  transition-property: transform;
   transition-duration: var(--duration-panel-lg);
   transition-timing-function: var(--ease-flat);
 }
@@ -135,14 +131,14 @@ a.card:focus-visible .mark {
   height: 124px;
   border: 1px solid currentColor;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--signal-identity) 7%, var(--surface-page));
+  background: var(--surface-page);
 }
 
 .markPocketful::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--ink-structure);
   border-radius: inherit;
   content: "";
   transform: translate(12px, -10px) rotate(2deg);
@@ -171,7 +167,7 @@ a.card:focus-visible .mark {
   width: 220px;
   height: 118px;
   border: 1px solid currentColor;
-  border-radius: var(--radius-shell);
+  border-radius: 14px;
 }
 
 .markHark span:first-child {
@@ -198,7 +194,7 @@ a.card:focus-visible .mark {
   bottom: 0;
   left: 0;
   height: 32px;
-  border-top: 1px solid var(--hairline-strong);
+  border-top: 1px solid var(--ink-structure);
 }
 
 .markHark i::after {
@@ -207,7 +203,7 @@ a.card:focus-visible .mark {
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: var(--hairline-strong);
+  background: var(--ink-structure);
   content: "";
 }
 
@@ -216,16 +212,16 @@ a.card:focus-visible .mark {
   width: 214px;
   height: 132px;
   place-items: center;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-shell);
-  background: color-mix(in srgb, var(--surface-band) 72%, transparent);
+  border: 1px solid var(--ink-structure);
+  border-radius: 14px;
+  background: var(--surface-band);
 }
 
 .markFrost span {
   position: absolute;
   inset: 16px;
-  border: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--surface-page) 58%, transparent);
+  border: 1px solid var(--rule);
+  background: var(--surface-page);
 }
 
 .markFrost svg { position: relative; z-index: 1; }
@@ -238,7 +234,7 @@ a.card:focus-visible .mark {
   justify-content: center;
   gap: 12px;
   padding: 18px 22px;
-  border-bottom: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--ink-structure);
 }
 
 .markHush span {
@@ -255,14 +251,14 @@ a.card:focus-visible .mark {
 .markSafeStay {
   width: 148px;
   height: 148px;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--ink-structure);
   border-radius: var(--radius-round);
 }
 
 .markSafeStay::before,
 .markSafeStay span {
   position: absolute;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-round);
   content: "";
 }
@@ -286,8 +282,8 @@ a.card:focus-visible .mark {
   width: 220px;
   height: 132px;
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-shell);
+  border: 1px solid var(--ink-structure);
+  border-radius: 14px;
   background: var(--surface-page);
 }
 
@@ -301,7 +297,7 @@ a.card:focus-visible .mark {
 
 .markEncore rect { fill: currentColor; }
 
-.stageFloor { stroke: var(--hairline-strong); }
+.stageFloor { stroke: var(--ink-structure); }
 
 .curtainCloth { fill: var(--surface-sunken); }
 .curtainFolds { stroke: var(--ink-structure); }
@@ -312,8 +308,8 @@ a.card:focus-visible .mark {
 .markEspalier {
   width: 220px;
   height: 132px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-shell);
+  border: 1px solid var(--ink-structure);
+  border-radius: 14px;
   background: var(--surface-page);
 }
 
@@ -351,12 +347,17 @@ a.card:focus-visible .mark {
   line-height: 0.72;
 }
 
-.markStrobe span:nth-child(2) { margin-left: 20px; opacity: 0.55; }
-.markStrobe span:nth-child(3) { margin-left: 40px; opacity: 0.2; }
+.markStrobe span:nth-child(2) { margin-left: 20px; color: var(--ink-dim); }
+.markStrobe span:nth-child(3) { margin-left: 40px; color: var(--ink-structure); }
 
-.cardRetired .mark,
-.cardRetired .cardCopy {
-  opacity: 0.48;
+/* Retired: the drawing and copy step down the ink ramp. */
+.cardRetired .mark {
+  color: var(--ink-structure);
+}
+
+.cardRetired .cardCopy,
+.cardRetired .cardCopy p {
+  color: var(--ink-faint);
 }
 
 .cardRetired .cardAction,
@@ -404,7 +405,6 @@ a.card:focus-visible .mark {
   }
 
   .mark {
-    opacity: 0.78;
     scale: 0.68;
   }
 }

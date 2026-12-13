@@ -174,7 +174,7 @@ export default function SafeStay() {
 
         <div className="flex flex-col gap-2">
           <p className="micro-label">Prebuilt binaries</p>
-          <div className="hairline-grid sm:grid-cols-2">
+          <div className="cell-grid sm:grid-cols-2">
             {DOWNLOAD_LINKS.map((dl) => (
               <a
                 key={dl.file}
@@ -236,7 +236,7 @@ export default function SafeStay() {
       </section>
 
       {/* ── Divider ── */}
-      <div className="border-t border-hairline" />
+      <div className="border-t border-rule" />
 
       {/* ── Section 2: MAC vendor lookup ── */}
       <section className="flex flex-col gap-4">
@@ -273,7 +273,7 @@ export default function SafeStay() {
               {lookupResult.risk === "high" && (
                 <>
                   <p className="font-mono text-control font-medium text-ink-primary">
-                    <span className="abd-warn-chip">Camera vendor match</span>{" "}
+                    <span className="abd-warning"><Icon name="warning-triangle" />Camera vendor match</span>{" "}
                     — {lookupResult.vendor}
                   </p>
                   <p className="mt-2 text-body text-ink-dim">
@@ -309,7 +309,7 @@ export default function SafeStay() {
       </section>
 
       {/* ── Divider ── */}
-      <div className="border-t border-hairline" />
+      <div className="border-t border-rule" />
 
       {/* ── Section 3: Physical sweep ── */}
       <section className="flex flex-col gap-4">
@@ -351,7 +351,7 @@ export default function SafeStay() {
       </section>
 
       {/* ── Divider ── */}
-      <div className="border-t border-hairline" />
+      <div className="border-t border-rule" />
 
       {/* ── Section 4: Coverage limits ── */}
       <section className="flex flex-col gap-3">
@@ -377,7 +377,7 @@ export default function SafeStay() {
       </section>
 
       {/* ── Divider ── */}
-      <div className="border-t border-hairline" />
+      <div className="border-t border-rule" />
 
       {/* ── Disclaimer ── */}
       <section className="flex flex-col gap-4">

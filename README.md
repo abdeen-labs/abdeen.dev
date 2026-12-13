@@ -2,7 +2,7 @@
 
 Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts the project index, the privacy policy, and browser tools; each app has its own site at `<app>.abdeen.dev`.
 
-Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface implements **Redline**, the shared Abdeen brand system, with the canonical Void, Surface, Border, Mist, and Accent anchors and the official Iconoir React package.
+Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface implements **Solid** (release 6.0), the shared Abdeen brand system: three coats on one hue (red, carbon and chalk) and one neutral ramp, solid 8px bars for structure, and the official Iconoir React package. Carbon is the default ground; chalk follows the operating system's light preference.
 
 `src/lib/brand.ts` holds the brand copy used across the site.
 
@@ -33,16 +33,16 @@ The site deploys to Cloudflare Workers through Workers Builds on every push to `
 - `src/app/` · routes. Each browser tool is a folder with a `page.tsx` (metadata + shell) and one client component.
 - `src/components/` · shared UI (tool page shell, Seal, catalog link, icons).
 - `src/lib/catalog.ts` · the single index of apps and tools that drives the homepage, footer, and cross-links.
-- `src/app/globals.css` · Redline role tokens, site layouts, and shared tool controls.
+- `src/app/globals.css` · Solid coat and role tokens, site layouts, and shared tool controls.
 - `src/app/font-files/` · canonical local webfonts loaded through `next/font/local`.
-- `public/fonts/redline/static/` · local font files used by the OG renderer.
-- `public/brand/` · generated Labs assets.
+- `public/brand/` · generated Labs assets: lockups, the mark, the Key and the Roundel.
+- `src/app/icon.svg`, `src/app/opengraph-image.png` · the generated favicon and site card.
 - `public/data/` · word lists and lookup data fetched by the tools at runtime.
 - `public/_headers`, `public/_redirects` · response headers and redirects for the static assets.
 - `worker/` · the Cloudflare Worker for `/api/*` and its upstream allowlist.
 - `scripts/` · build steps that run after `next build`.
 
-The live interface mark `عابدين` is set in Aref Ruqaa 700. Standalone SVG exports, the favicon, and the OG renderer derive from the canonical Seal geometry.
+The live interface mark `عابدين` is set in Aref Ruqaa 700 on the Key, a solid red plate with its top-left corner cut. `src/lib/seal-geometry.ts` holds the shaped mark, wordmark and Key plate as paths for renderers that cannot set Arabic type.
 
 ## License
 

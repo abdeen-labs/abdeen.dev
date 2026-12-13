@@ -27,11 +27,11 @@
 
 .ringTrack {
   fill: none;
-  stroke: var(--hairline);
+  stroke: var(--surface-band);
   stroke-width: 4;
 }
 
-/* The active rule — Accent sweeps as the interval elapses. Butt caps:
+/* The active rule — red sweeps as the interval elapses. Butt caps:
    structure is square. The arc steps once per second on the motion tokens. */
 .ringProgress {
   fill: none;
@@ -88,7 +88,7 @@
   width: 8px;
   height: 8px;
   border-radius: var(--radius-round);
-  background: var(--surface-raised);
+  background: var(--surface-band);
   transition: background var(--duration-panel) var(--ease-flat);
 }
 

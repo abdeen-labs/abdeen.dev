@@ -21,8 +21,7 @@
   width: 6px;
   height: 6px;
   border-radius: var(--radius-round);
-  background: var(--ink-dim);
-  opacity: 0.25;
+  background: var(--surface-band);
   animation: pulse 1s var(--ease-flat) infinite;
 }
 
@@ -30,8 +29,8 @@
 .loadingDot:nth-child(3) { animation-delay: 0.3s; }
 
 @keyframes pulse {
-  0%, 80%, 100% { opacity: 0.25; }
-  40% { opacity: 1; }
+  0%, 80%, 100% { background: var(--surface-band); }
+  40% { background: var(--ink-dim); }
 }
 
 /* ── Load error — the alarm chip names the state; the text stays on ink ── */
@@ -50,8 +49,8 @@
   color: var(--ink-secondary);
 }
 
-/* ── Primary result — plain fresh output on the sunken stage ── */
-/* Surface, border, and layout come from the shared .tool-stage. The value
+/* ── Primary result — plain fresh output on the tool stage ── */
+/* Surface and layout come from the shared .tool-stage. The value
    stays selectable: manual select-and-copy is the clipboard fallback. */
 .result {
   text-align: center;
@@ -84,7 +83,7 @@
 }
 
 .charCount {
-  color: var(--ink-dim); /* well floor — dim or brighter */
+  color: var(--ink-dim);
   font-feature-settings: "tnum";
 }
 
@@ -102,8 +101,8 @@
 
 .strengthWord[data-level="2"] { color: var(--ink-secondary); }
 
-/* A passing level takes no colour of its own: primary ink and the check.
-   The word holds the baseline; the glyph centres on it. */
+/* A passing level takes no color of its own: primary ink and the check.
+   The word holds the baseline; the glyph centers on it. */
 .strengthWord[data-level="3"],
 .strengthWord[data-level="4"] {
   display: inline-flex;
@@ -140,14 +139,14 @@
   color: var(--ink-secondary);
 }
 
-/* ── Batch list — hairline-ruled index of candidates ── */
+/* ── Batch list — a table of candidates in a rounded outline ── */
 .batchList {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-plate);
-  overflow: hidden; /* the rules must not square off the panel's corners */
+  overflow: hidden; /* rows must not square off the corners */
 }
 
 .batchItem {
@@ -160,7 +159,7 @@
   padding: 0.55rem 0.8rem;
   background: transparent;
   border: none;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
   cursor: pointer;
   text-align: left;
   transition: background var(--duration-hover) var(--ease-flat);
@@ -168,24 +167,14 @@
 
 .batchItem:first-child { border-top: none; }
 
-.batchItem:hover { background: var(--surface-raised); }
+.batchItem:hover { background: var(--surface-band); }
 
 .batchItem:active { transform: translateY(1px); }
 
-/* Selected — sunken well plus the Accent active rule. */
+/* Selected — the red coat with carbon ink. */
 .batchSelected,
 .batchSelected:hover {
-  background: var(--surface-sunken);
-}
-
-.batchSelected::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--signal-identity);
+  background: var(--red);
 }
 
 .batchPassword {
@@ -199,7 +188,7 @@
   transition: color var(--duration-hover) var(--ease-flat);
 }
 
-.batchSelected .batchPassword { color: var(--ink-primary); }
+.batchSelected .batchPassword { color: var(--carbon); }
 
 .batchIndex {
   font-family: var(--font-mono-stack);
@@ -210,16 +199,16 @@
   margin-left: 0.75rem;
 }
 
-.batchSelected .batchIndex { color: var(--ink-primary); }
+.batchSelected .batchIndex { color: var(--carbon); }
 
-/* ── Controls panel — hairline-framed rows at the plate step ── */
+/* ── Controls panel — table rows in a rounded outline ── */
 .controls {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-plate);
-  overflow: hidden;
+  overflow: hidden; /* rows must not square off the corners */
 }
 
 .controls > * {
@@ -227,7 +216,7 @@
 }
 
 .controls > * + * {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .controlRow {
@@ -245,7 +234,7 @@ label.controlRow { cursor: pointer; }
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-micro);
   text-transform: uppercase;
-  color: var(--ink-dim); /* plate floor — dim or brighter */
+  color: var(--ink-dim);
 }
 
 /* ── Range group ── */
@@ -273,7 +262,7 @@ label.controlRow { cursor: pointer; }
   font-family: var(--font-mono-stack);
   font-size: var(--fs-control);
   line-height: var(--leading-mono);
-  color: var(--ink-dim); /* plate floor */
+  color: var(--ink-dim);
 }
 
 .credit a {
@@ -296,7 +285,7 @@ label.controlRow { cursor: pointer; }
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-micro);
   text-transform: uppercase;
-  color: var(--ink-dim); /* plate floor */
+  color: var(--ink-dim);
 }
 
 @media (max-width: 480px) {

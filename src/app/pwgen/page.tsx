@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Icon from '@/components/Icon';
 import ToolPageShell from '@/components/ToolPageShell';
 import PasswordGenerator from './PasswordGenerator';
 
@@ -25,7 +26,7 @@ export default function PasswordGeneratorPage() {
       description="Generate memorable passwords or diceware passphrases. Each result reports its entropy in bits."
     >
       <div className="tool-note" role="note">
-        <span className="tool-note__kicker abd-warn-chip">A quick note</span>
+        <span className="tool-note__kicker abd-warning"><Icon name="warning-triangle" />A quick note</span>
         <div className="tool-note__grid">
           <div>
             <h3>Why this exists</h3>

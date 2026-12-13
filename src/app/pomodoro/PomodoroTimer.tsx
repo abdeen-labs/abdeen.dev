@@ -143,7 +143,7 @@ export default function PomodoroTimer() {
   return (
     <div className={styles.container}>
       <div
-        className="segmented segmented--primary w-full"
+        className="segmented w-full"
         ref={modeSlider}
       >
         <div className="segmented-thumb" />
@@ -160,8 +160,8 @@ export default function PomodoroTimer() {
         ))}
       </div>
 
-      {/* Sunken readout field — the countdown uses Accent while running
-          and primary ink while idle. */}
+      {/* Readout field — the countdown is red while running and primary
+          ink while idle. */}
       <div className="tool-stage w-full">
         <div className={styles.timerWrap} role="timer" aria-label={`${MODE_LABELS[mode]}: ${minutes} minutes and ${seconds} seconds remaining`}>
           <svg className={styles.ring} viewBox="0 0 260 260" aria-hidden="true">

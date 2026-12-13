@@ -12,29 +12,28 @@
   flex-shrink: 0;
 }
 
-/* Flag keys — compact toggles. A set flag takes the Accent field with
-   the inverse label (the switch-on idiom); the letter itself is content,
-   so it keeps its literal lowercase. */
+/* Flag keys — compact outlined toggles. A set flag is selected:
+   the red coat with carbon ink. The letter itself is content, so it keeps
+   its literal lowercase. */
 .flagBtn {
   width: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-control);
-  background: var(--surface-sunken);
   color: var(--ink-dim);
   font-family: var(--font-mono-stack);
   font-weight: 500;
   font-size: var(--fs-control);
   cursor: pointer;
   transition: background var(--duration-hover) var(--ease-flat),
-    border-color var(--duration-hover) var(--ease-flat),
     color var(--duration-hover) var(--ease-flat);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
 }
 
 .flagBtn:hover:not(.flagBtnActive) {
-  border-color: var(--hairline-strong);
+  border-color: var(--rule-strong);
   color: var(--ink-primary);
 }
 
@@ -43,13 +42,9 @@
 }
 
 .flagBtnActive {
-  background: var(--ink-primary);
-  border-color: transparent;
-  color: var(--ink-inverse);
-}
-
-.flagBtnActive:hover {
-  border-color: var(--signal-link);
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--carbon);
 }
 
 /* Error report — the alarm chip names the state; the text for an invalid
@@ -84,15 +79,12 @@
   overflow-wrap: anywhere;
 }
 
-/* Output wells (match preview, replace result) — sunken structure at the
-   plate step. Roomier leading keeps stacked highlight bars separated. */
+/* Output wells (match preview, replace result): sunken, outlined.
+   Roomier leading keeps stacked highlight bars separated. */
 .outputBox {
   width: 100%;
   min-height: 92px;
   padding: 0.8rem 0.95rem;
-  background: var(--surface-sunken);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-plate);
   font-family: var(--font-mono-stack);
   font-size: var(--fs-control);
   line-height: 1.65;
@@ -100,12 +92,15 @@
   white-space: pre-wrap;
   word-break: break-word;
   font-feature-settings: "tnum";
+  background: var(--surface-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
 }
 
-/* Match spans use the canonical Accent and inverse-ink pairing. */
+/* A match is selected text: the red coat with carbon ink. */
 .match {
-  background: var(--signal-identity);
-  color: var(--ink-inverse);
+  background: var(--red);
+  color: var(--carbon);
   padding: 0 1px;
 }
 
@@ -118,15 +113,15 @@
 
 .group {
   padding: 0.4rem 0.6rem;
-  background: var(--surface-sunken);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-plate);
   font-family: var(--font-mono-stack);
   font-size: var(--fs-control);
   line-height: var(--leading-mono);
   color: var(--ink-secondary);
   overflow-wrap: anywhere;
   font-feature-settings: "tnum";
+  background: var(--surface-sunken);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
 }
 
 .groupIndex {
@@ -142,13 +137,13 @@
   min-height: 92px;
   padding: 1rem;
   text-align: center;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-plate);
-  background: var(--surface-sunken);
   color: var(--ink-dim);
   font-family: var(--font-mono-stack);
   font-size: var(--fs-control);
   line-height: var(--leading-mono);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-plate);
+  background: var(--surface-sunken);
 }
 
 /* Spacing for the replace/cheatsheet panels, inside the global
@@ -160,14 +155,14 @@
   padding-top: 0.75rem;
 }
 
-/* Cheatsheet — reference table: band headers, hairline dividers,
-   mono cells. Structure, so the plate step. */
+/* Cheatsheet — a reference table in a rounded outline: band headers, table
+   row rules, mono cells. */
 .cheatsheet {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-plate);
-  overflow: hidden;
+  overflow: hidden; /* rows must not square off the corners */
 }
 
 .cheatSection {
@@ -179,7 +174,6 @@
   margin: 0;
   padding: 0.5rem 1rem;
   background: var(--surface-band);
-  border-bottom: 1px solid var(--hairline);
   font-family: var(--font-mono-stack);
   font-weight: 500;
   font-size: var(--fs-micro);
@@ -187,10 +181,7 @@
   letter-spacing: var(--tracking-micro);
   text-transform: uppercase;
   color: var(--ink-dim);
-}
-
-.cheatSection + .cheatSection .cheatTitle {
-  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
 }
 
 .cheatItems {
@@ -203,7 +194,7 @@
   align-items: baseline;
   gap: 0.875rem;
   padding: 0.45rem 1rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rule);
 }
 
 .cheatItem:first-child {
@@ -220,7 +211,7 @@
   }
 
   .cheatItem:nth-child(even) {
-    border-left: 1px solid var(--hairline);
+    border-left: 1px solid var(--rule);
   }
 }
 

@@ -377,7 +377,7 @@ export default function CoverQuad() {
       </div>
 
       {/* RIGHT — export */}
-      <div className="lg:border-l lg:border-hairline lg:pl-10">
+      <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="flex items-center justify-between">
             <span className="eyebrow-system">Export</span>
@@ -397,7 +397,7 @@ export default function CoverQuad() {
             </select>
           </div>
           <button
-            className="btn btn-primary btn-block"
+            className="btn btn--primary btn-block"
             disabled={!allFilled}
             onClick={handleExport}
           >

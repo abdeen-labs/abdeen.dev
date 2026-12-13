@@ -6,8 +6,8 @@
  * footer.
  */
 
-const releaseVersion = "5.6";
-const releaseIssued = "2026-10";
+const releaseVersion = "6.0";
+const releaseIssued = "2026-12";
 
 /**
  * Release details are kept for tooling and internal synchronization. Public
@@ -15,7 +15,7 @@ const releaseIssued = "2026-10";
  */
 export const release = {
   version: releaseVersion,
-  label: "Redline",
+  label: "Solid",
   issued: releaseIssued,
 } as const;
 

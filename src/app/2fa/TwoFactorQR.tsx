@@ -271,7 +271,7 @@ export default function TwoFactorQR() {
       </div>
 
       {/* RIGHT — QR preview */}
-      <div className="lg:border-l lg:border-hairline lg:pl-10">
+      <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <span className="micro-label">Preview</span>
           <div className="tool-stage">

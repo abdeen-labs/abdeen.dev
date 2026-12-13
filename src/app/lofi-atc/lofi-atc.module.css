@@ -1,7 +1,7 @@
 /* Lo-fi ATC layout. Shared classes carry the controls
    (.btn, .segmented, .range, .micro-label, .field-label, .tool-stage);
-   this file only lays out the channel board. Surface shape comes from
-   the shared concentric tiers; every colour is a role token. */
+   this file only lays out the channel board. Every color is a role
+   token. */
 
 .container {
   display: flex;
@@ -13,7 +13,7 @@
   margin-inline: auto;
 }
 
-/* ---------- signal stage — the sunken readout field ---------- */
+/* ---------- signal stage — the readout field ---------- */
 
 .stage {
   width: 100%;
@@ -28,8 +28,9 @@
   height: 3rem;
 }
 
-/* VU bars are neutral furniture: square and driven by
-   the analyser. The token duration acts as a low-pass on frame updates. */
+/* VU bars are neutral furniture: square and driven by the analyser,
+   which sets each bar's height and opacity per frame as the live level.
+   The token duration acts as a low-pass on frame updates. */
 .bar {
   width: 3px;
   height: 100%;

@@ -2,21 +2,21 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 /**
- * Labs Key and Roundel. The Key sets the mark live in Aref Ruqaa 700;
- * the Roundel uses the supplied SVG.
+ * Labs Key and Roundel. The Key sets the mark live in Aref Ruqaa 700 on a
+ * solid red plate; the Roundel uses the supplied one-ink SVG.
  */
 
 interface SealKeyProps {
   /** Plate size in px. The mark reads as a motif below 24. */
   size?: number;
-  /** flush: transparent field for foreign grounds. mono: currentColor. */
-  variant?: "flush" | "mono";
+  /** carbon: the reversed Key for a red coat. mono: one ink, mark knocked out. */
+  variant?: "carbon" | "mono";
   /** Hide from assistive tech when a labelled parent already names it. */
   decorative?: boolean;
   className?: string;
 }
 
-/** B · Key — standard. Chamfered plate with the canonical Accent hairline. */
+/** B · Key — a red plate with the top-left corner cut and a carbon mark. */
 export function SealKey({
   size = 40,
   variant,
@@ -54,7 +54,7 @@ interface SealRoundelProps {
   className?: string;
 }
 
-/** A · Roundel — the exact generated asset.
+/** A · Roundel — the exact generated asset, red on carbon and on chalk.
  * Never reconstruct its mark, ring type, or baseline in consumer code. */
 export function SealRoundel({
   size = 96,
@@ -62,20 +62,14 @@ export function SealRoundel({
   className,
 }: SealRoundelProps) {
   return (
-    <picture>
-      <source
-        media="(prefers-color-scheme: light)"
-        srcSet="/brand/seal-roundel-carbon.svg"
-      />
-      <Image
-        className={["seal-roundel", className].filter(Boolean).join(" ")}
-        src="/brand/seal-roundel-chalk.svg"
-        width={size}
-        height={size}
-        alt={decorative ? "" : "Abdeen Labs engraved roundel seal"}
-        aria-hidden={decorative || undefined}
-        unoptimized
-      />
-    </picture>
+    <Image
+      className={["seal-roundel", className].filter(Boolean).join(" ")}
+      src="/brand/seal-roundel-red.svg"
+      width={size}
+      height={size}
+      alt={decorative ? "" : "Abdeen Labs engraved roundel seal"}
+      aria-hidden={decorative || undefined}
+      unoptimized
+    />
   );
 }

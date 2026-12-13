@@ -160,7 +160,7 @@ export default function PasswordGenerator() {
           </p>
         </div>
         <button
-          className="btn btn-primary"
+          className="btn btn--primary"
           onClick={() => {
             setLoading(true);
             setLoadError(false);
@@ -182,7 +182,7 @@ export default function PasswordGenerator() {
       <div className="flex min-w-0 flex-col gap-5">
         {/* Mode selector */}
         <div
-          className="segmented segmented--primary"
+          className="segmented"
           ref={modeSlider}
         >
           <div className="segmented-thumb" />
@@ -315,7 +315,7 @@ export default function PasswordGenerator() {
         </div>
 
         {/* Generate button */}
-        <button className="btn btn-primary btn-block" onClick={generate}>
+        <button className="btn btn--primary btn-block" onClick={generate}>
           <span>{mode === 'memorable' ? 'Generate password' : 'Generate passphrase'}</span>
           <kbd className="kbd">Space</kbd>
         </button>
@@ -339,7 +339,7 @@ export default function PasswordGenerator() {
       </div>
 
       {/* RIGHT — result */}
-      <div className="lg:border-l lg:border-hairline lg:pl-10">
+      <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="flex items-center justify-between gap-3">
             <span className="eyebrow-system">Result</span>
@@ -378,11 +378,12 @@ export default function PasswordGenerator() {
                 <span
                   className={
                     strength.level === 1
-                      ? `${styles.strengthWord} abd-warn-chip`
+                      ? `${styles.strengthWord} abd-warning`
                       : styles.strengthWord
                   }
                   data-level={strength.level}
                 >
+                  {strength.level === 1 && <Icon name="warning-triangle" />}
                   {strength.level >= 3 && <Icon name="check" />}
                   {strength.label}
                 </span>

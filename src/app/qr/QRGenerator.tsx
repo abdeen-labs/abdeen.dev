@@ -217,7 +217,7 @@ export default function QRGenerator() {
       <div className="flex min-w-0 flex-col gap-5">
         {/* Type selector */}
         <div
-          className="segmented segmented--primary"
+          className="segmented"
           role="tablist"
           aria-label="QR code type"
           ref={tabSlider}
@@ -508,7 +508,7 @@ export default function QRGenerator() {
       </div>
 
       {/* RIGHT — preview */}
-      <div className="lg:border-l lg:border-hairline lg:pl-10">
+      <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <span className="micro-label">Preview</span>
           <div className="tool-stage">
@@ -519,7 +519,7 @@ export default function QRGenerator() {
                 aria-label="Generated QR code"
               />
               {!generated && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-plate border border-hairline px-6 text-center font-mono text-control text-ink-dim">
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-plate border border-rule px-6 text-center font-mono text-control text-ink-dim">
                   Fill in the fields and hit Generate to preview your code.
                 </div>
               )}

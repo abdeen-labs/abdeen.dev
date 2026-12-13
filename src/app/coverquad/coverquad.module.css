@@ -1,17 +1,16 @@
 /* CoverQuad — tool-specific styling. Shared controls live in globals.css. */
 
-/* 2x2 collage stage — four sunken wells divided by hairlines. A hairline
-   gap-grid, so the stage takes the plate step and clips while the slots
-   stay square. The exported canvas itself is content and draws edge to
-   edge — the radius is preview furniture and never reaches the export. */
+/* 2x2 collage stage — four slots divided by fine rules inside one rounded
+   outline. The exported canvas itself is content and draws edge to edge;
+   the rules are preview furniture and never reach the export. */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   width: 100%;
   aspect-ratio: 1;
   gap: 1px;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
+  background: var(--rule);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-plate);
   overflow: hidden;
 }
@@ -21,15 +20,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-sunken);
+  background: var(--surface-card);
   cursor: pointer;
   overflow: hidden;
   transition: background var(--duration-hover) var(--ease-flat);
 }
 
-/* Hover moves the well one step up the surface ladder. */
+/* Hover lifts the slot one surface step. */
 .slot:hover {
-  background: var(--surface-card);
+  background: var(--surface-band);
 }
 
 /* The full-tile action button — the slot's real interactive control */
@@ -47,7 +46,7 @@
 }
 
 .slot.filled:hover {
-  background: var(--surface-sunken);
+  background: var(--surface-card);
 }
 
 /* Furniture glyph (aria-hidden) — structure tone, never readable text. */
@@ -78,8 +77,8 @@
   to { opacity: 1; }
 }
 
-/* Clear — the destructive control floated over content: the one filled
-   scarlet control, navy-98 ink on the one scarlet on either ground. */
+/* Clear — the destructive control floated over content: a carbon key
+   inside a 2px red outline, so it reads over any cover art. */
 .slotClear {
   position: absolute;
   top: 8px;
@@ -90,21 +89,21 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--navy-98);
+  border: 2px solid var(--red);
+  background: var(--carbon);
+  color: var(--chalk);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
   z-index: 2;
-  transition: border-color var(--duration-hover) var(--ease-flat),
+  transition: background var(--duration-hover) var(--ease-flat),
     color var(--duration-hover) var(--ease-flat);
+  border-radius: var(--radius-control);
 }
 
 /* 44×44 hit target without moving a pixel of paint: the 8px offset plus
    8px of reach lands the target flush with the tile corner, so it cannot
-   spill onto the neighbouring slot. */
+   spill onto the neighboring slot. */
 .slotClear::before {
   content: "";
   position: absolute;
@@ -112,7 +111,8 @@
 }
 
 .slotClear:hover {
-  border-color: var(--ink-primary);
+  background: var(--red);
+  color: var(--carbon);
 }
 
 .slotClear:active {
@@ -130,7 +130,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--surface-page) 82%, transparent);
+  background: var(--surface-card);
   z-index: 3;
 }
 
@@ -146,8 +146,8 @@
 }
 
 @keyframes loadingPulse {
-  from { opacity: 0.55; }
-  to { opacity: 1; }
+  from { color: var(--ink-dim); }
+  to { color: var(--ink-primary); }
 }
 
 /* Error line — the alarm chip names the state; the message stays on ink. */
@@ -162,8 +162,8 @@
   color: var(--ink-secondary);
 }
 
-/* Modal — the page recedes one veil (a surface, not a black scrim);
-   the panel itself is a shared .plate. */
+/* Modal — the page coat covers what is behind it (solid, not a scrim);
+   the panel itself is a shared .shell holding a .plate. */
 .overlay {
   position: fixed;
   inset: 0;
@@ -171,7 +171,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--surface-page) 88%, transparent);
+  background: var(--surface-page);
   z-index: 100;
   animation: overlayIn var(--duration-panel) var(--ease-flat);
 }
@@ -181,8 +181,7 @@
   to { opacity: 1; }
 }
 
-/* The modal is a shell holding one inset plate. Four pixels between the
-   14px and 10px steps keep the two corners concentric. */
+/* The modal is a shell holding one inset plate. */
 .modal {
   position: relative;
   width: 100%;
@@ -241,7 +240,7 @@
   color: var(--ink-primary);
 }
 
-/* Choice modal — two quiet controls at the 6px control step. */
+/* Choice modal — two outlined keys. */
 .choiceButtons {
   display: flex;
   gap: var(--space-3);
@@ -254,9 +253,6 @@
   align-items: center;
   gap: 0.6rem;
   padding: var(--space-5) var(--space-4);
-  background: none;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-control);
   color: var(--ink-secondary);
   font-family: var(--font-mono-stack);
   font-weight: 500;
@@ -264,10 +260,13 @@
   cursor: pointer;
   transition: border-color var(--duration-hover) var(--ease-flat),
     color var(--duration-hover) var(--ease-flat);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
 }
 
 .choiceBtn:hover {
-  border-color: var(--hairline-strong);
+  border-color: var(--rule-strong);
   color: var(--ink-primary);
 }
 
@@ -294,21 +293,21 @@
   overflow-y: auto;
 }
 
-/* A result tile is a control: edge break, hairline border, identity
-   border on approach — the same gesture as a focused field. */
+/* A result tile is a control: the cover sits in an outlined key, and the
+   outline turns red on approach. */
 .searchResult {
   aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-control);
+  padding: var(--space-1);
   overflow: hidden;
-  background: var(--surface-sunken);
   cursor: pointer;
   transition: border-color var(--duration-hover) var(--ease-flat);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunken);
 }
 
 .searchResult:hover {
-  border-color: var(--signal-identity);
+  border-color: var(--red);
 }
 
 .searchResult:active {
@@ -333,20 +332,20 @@
 
 .searchSkeleton {
   aspect-ratio: 1;
-  border-radius: var(--radius-control);
-  background: var(--surface-raised);
+  background: var(--surface-band);
   animation: skeletonPulse 1.2s var(--ease-flat) infinite alternate;
+  border-radius: var(--radius-control);
 }
 
 /* Stagger the pulse into a slow wave across the grid rather than one flat
-   blink. Opacity only, so it stays GPU-cheap. */
+   blink: the tiles step between two coats. */
 .searchSkeleton:nth-child(4n + 2) { animation-delay: 0.12s; }
 .searchSkeleton:nth-child(4n + 3) { animation-delay: 0.24s; }
 .searchSkeleton:nth-child(4n + 4) { animation-delay: 0.36s; }
 
 @keyframes skeletonPulse {
-  from { opacity: 0.45; }
-  to { opacity: 0.9; }
+  from { background: var(--surface-card); }
+  to { background: var(--surface-band); }
 }
 
 .searchMessage {
@@ -400,10 +399,9 @@
     animation: none;
   }
 
-  /* Hold the skeleton at its bright end so it still reads as "content is
-     coming" without pulsing. */
+  /* Hold the skeleton still so it reads as "content is coming" without
+     pulsing. */
   .searchSkeleton {
     animation: none;
-    opacity: 0.7;
   }
 }

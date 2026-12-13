@@ -330,7 +330,7 @@ export default function RegexTester() {
         </div>
 
         {/* RIGHT — live results */}
-        <div className="lg:border-l lg:border-hairline lg:pl-9">
+        <div className="lg:pl-9">
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
               <span className="eyebrow-system">Matches</span>
