@@ -2,7 +2,7 @@
  * Runs after `next build`. A static host answers 200 for every file it
  * serves, so pages that render the 404 UI must not ship as files: without
  * them the request falls through to out/404.html, which the host serves with
- * status 404 (assets.not_found_handling in wrangler.jsonc).
+ * status 404 (assets.notFoundHandling in cloudflare.config.ts).
  *
  * Pruned: retired catalog entries, whose pages call notFound(), and Next's
  * internal /_not-found route, which the export also copies to 404.html.

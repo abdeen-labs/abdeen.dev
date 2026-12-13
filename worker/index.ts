@@ -1,5 +1,5 @@
 // Worker for abdeen.dev. Static assets in out/ are served without invoking it;
-// assets.run_worker_first in wrangler.jsonc routes only /api/* here.
+// assets.runWorkerFirst in cloudflare.config.ts routes only /api/* here.
 import { coverProxy } from './cover-proxy';
 
 interface Env {

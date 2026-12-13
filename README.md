@@ -16,12 +16,15 @@ bun run dev      # dev server at http://localhost:3000
 bun run lint     # eslint
 bun test         # unit tests
 bun run build    # static export to out/
-npx wrangler dev # serves out/ and the Worker locally (http://localhost:8787)
+npx vite build   # Build Output for Cloudflare in .cloudflare/output/
+npx vite preview # serves the Build Output and the Worker locally (http://localhost:4173)
 ```
 
 ## Hosting
 
-The site deploys to Cloudflare Workers through Workers Builds on every push to `main`: the build command is `bun run build` and the deploy command is `npx wrangler deploy`. `wrangler.jsonc` serves `out/` as static assets on the `abdeen.dev` custom domain.
+The site deploys to Cloudflare Workers through Workers Builds on every push to `main`: the build command is `bun run build && npx vite build` and the deploy command is `npx cf deploy --prebuilt`. `cloudflare.config.ts` configures the Worker on the `abdeen.dev` custom domain. `vite.config.ts` hands `out/` to the Cloudflare Vite plugin, and `npx vite build` turns `out/` and `worker/` into the Build Output in `.cloudflare/output/`, which is what deploys.
+
+`bun run build && npx vite build && npx vite preview` serves exactly that Build Output locally, with `public/_headers`, `public/_redirects`, the trailing-slash handling, the 404 page and the `/api` Worker applied as Cloudflare applies them. After the two builds, `npx cf deploy --prebuilt --dry-run` checks the Build Output without credentials. To deploy by hand, sign in with `cf auth login` and run `bun run build && npx vite build && npx cf deploy --prebuilt`. Always deploy with `--prebuilt`: `npx cf build` and a plain `cf deploy` detect Next.js and run `next build`, which writes no Build Output. The global `cf` comes from Homebrew (`brew install cloudflare-cli`); inside the repo, `npx cf` runs the version pinned in `package.json`.
 
 - Pages, scripts, fonts, and data are static assets. Unmatched paths get `out/404.html` with status 404, and paths never end in a slash.
 - Only `/api/*` runs the Worker in `worker/`, which hosts the CoverQuad cover-art proxy (`/api/cover-proxy`). It fetches allowlisted Cover Art Archive and Internet Archive images and caches them at the edge for a day.
