@@ -36,7 +36,7 @@ The site deploys to Cloudflare Workers through Workers Builds on every push to `
 - `src/app/` · routes. Each browser tool is a folder with a `page.tsx` (metadata + shell) and one client component.
 - `src/components/` · shared UI (tool page shell, Seal, catalog link, icons).
 - `src/lib/catalog.ts` · the single index of apps and tools that drives the homepage, footer, and cross-links.
-- `src/app/globals.css` · Solid coat and role tokens, site layouts, and shared tool controls.
+- `src/app/globals.css` · coat and role tokens, site layouts, and shared tool controls.
 - `src/app/font-files/` · canonical local webfonts loaded through `next/font/local`.
 - `public/brand/` · generated Labs assets: lockups, the mark, the Key and the Roundel.
 - `src/app/icon.svg`, `src/app/opengraph-image.png` · the generated favicon and site card.

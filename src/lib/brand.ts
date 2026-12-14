@@ -6,19 +6,6 @@
  * footer.
  */
 
-const releaseVersion = "6.0";
-const releaseIssued = "2026-12";
-
-/**
- * Release details are kept for tooling and internal synchronization. Public
- * site chrome does not show a brand version or document code.
- */
-export const release = {
-  version: releaseVersion,
-  label: "Solid",
-  issued: releaseIssued,
-} as const;
-
 export const identity = {
   studio: "Abdeen Labs",
   role: "Open-source software and experiments",
