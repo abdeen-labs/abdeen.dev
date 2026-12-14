@@ -121,7 +121,6 @@
   --ink-faint: var(--neutral-62);
   --ink-structure: var(--neutral-52);
   --ink-inverse: var(--carbon);
-  --display-ink: var(--red);
   --signal-identity: var(--red);
   --signal-link: var(--red);
   --signal-alarm: var(--alarm);
@@ -343,8 +342,8 @@ textarea {
 
 @layer base {
   /* Display and heading styles. */
-  /* A display line: Schibsted Grotesk 900 capitals in red. Page titles
-     are display lines. */
+  /* A display line: Schibsted Grotesk 900 capitals in the primary ink.
+     Page titles are display lines. */
   .display,
   h1,
   .h1 {
@@ -354,7 +353,7 @@ textarea {
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
     text-transform: uppercase;
-    color: var(--display-ink);
+    color: var(--ink-primary);
   }
 
   .display {
@@ -1107,7 +1106,8 @@ a.chip:focus-visible {
 
 /* ─── Readout — the one live element per screen ──────────────────── */
 
-/* One live readout per screen, a numeral in red.
+/* One live readout per screen. It is red only while live: the screen's on
+   state, not a numeral style.
    The size is relative, not absolute: --readout-scale is the ratio to the
    strip the readout sits in, so one rule holds at every scale it is drawn
    at. A surface needing a larger live number is building a display number
