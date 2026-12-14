@@ -100,8 +100,11 @@
   --neutral-96: #f4f1f0;
   --neutral-98: #faf8f7;
 
-  /* Red in alarm forms only: dashed frame, struck rule, pulse, chip. */
-  --alarm: var(--red);
+  /* Signals, in signal forms only: never identity, links or selected.
+     Warning is the yellow primary just inside the gamut; alarm is the red
+     primary, red's hue at full chroma. Both take carbon ink. */
+  --warning: #fef807;
+  --alarm: #ff0000;
 
   /* Roles on carbon. */
   --surface-page: var(--carbon);
@@ -122,6 +125,7 @@
   --signal-identity: var(--red);
   --signal-link: var(--red);
   --signal-alarm: var(--alarm);
+  --signal-warning: var(--warning);
   --readout-color: var(--red);
 
   /* The Key: a red plate with a carbon mark on either ground. */
@@ -1153,7 +1157,7 @@ a.chip:focus-visible {
   text-decoration-thickness: 2px;
 }
 
-/* Alarm chip: carbon on red, naming the fault. The message beside it
+/* Alarm chip: carbon on alarm red, naming the fault. The message beside it
    stays on primary ink. */
 .abd-alarm-chip {
   display: inline-flex;
@@ -1175,17 +1179,26 @@ a.chip:focus-visible {
   transform: rotate(45deg);
 }
 
-/* Warning: no color of its own. A dashed frame in the ground's primary
-   ink, led by a warning icon. One warning per surface. */
+/* Warning on carbon: a dashed frame with the icon and label in yellow. On
+   chalk yellow is a coat only, so the warning becomes a yellow chip with
+   carbon ink. One warning per surface. */
 .abd-warning {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
   padding: 0.1em 0.45em;
-  border: 2px dashed var(--ink-primary);
-  color: var(--ink-primary);
+  border: 2px dashed var(--signal-warning);
+  color: var(--signal-warning);
   font-family: var(--font-mono-stack);
   font-weight: 500;
+}
+
+@media (prefers-color-scheme: light) {
+  .abd-warning {
+    border-style: solid;
+    background: var(--signal-warning);
+    color: var(--carbon);
+  }
 }
 
 .abd-warning > [data-icon] {
