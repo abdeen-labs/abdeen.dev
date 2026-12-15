@@ -2,8 +2,8 @@
 
 /* Abdeen Labs. Three coats on one hue: red, carbon and chalk.
    Carbon is the ground; chalk applies under prefers-color-scheme: light.
-   Red is an ink (display lines, numerals, selected states) and a coat for
-   objects (the Key, a selected control, a chip), never the ground of a
+   Red is an ink (the Key outline, selected states) and a coat for
+   objects (a selected control, a chip), never the ground of a
    page, section, band or card. Sections and rows are divided by fine
    rules; controls and tool panels carry a fine outline and their own
    corner radius. There are no gradients, tints or shadows. The Key sits
@@ -127,9 +127,9 @@
   --signal-warning: var(--warning);
   --readout-color: var(--red);
 
-  /* The Key: a red plate with a carbon mark on either ground. */
-  --seal-key-field: var(--red);
-  --seal-key-ink: var(--carbon);
+  /* The Key: a red outline around the page’s primary ink. */
+  --seal-key-line: var(--red);
+  --seal-key-ink: var(--ink-primary);
 
   --font-display-stack: var(--font-schibsted), -apple-system, sans-serif;
   --font-mono-stack: var(--font-geist-mono), ui-monospace, monospace;
@@ -484,18 +484,37 @@ textarea {
 
 /* ─── Seal — the mark's carrier. Never redrawn. ──────────────────── */
 
-/* B · Key. A solid red plate with the top-left corner cut by 26% of its
-   height and the mark in carbon. No outline; the same on both grounds. */
+/* B · Key. The transparent center lets the mark sit on the page. */
 .seal-key {
+  --seal-line: max(1px, calc(var(--seal-size) / 40));
   position: relative;
   width: var(--seal-size);
   height: var(--seal-size);
   flex: none;
   display: inline-block;
-  background: var(--seal-key-field);
-  clip-path: polygon(var(--seal-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--seal-cut));
 }
-
+.seal-key::before {
+  /* the hairline, drawn as a true ring (even-odd keyhole: the
+     O5→I1 connector is traversed twice and cancels) so transparent
+     fields — flush and mono — stay transparent.
+     The chamfer offsets are the √2−1 compensation scaled by the line
+     weight, so the hairline holds its width across the 45° cut. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--seal-key-line, var(--red));
+  clip-path: polygon(
+    evenodd,
+    var(--seal-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--seal-cut),
+    var(--seal-line) calc(var(--seal-cut) + var(--seal-line) * 0.41),
+    var(--seal-line) calc(100% - var(--seal-line)),
+    calc(100% - var(--seal-line)) calc(100% - var(--seal-line)),
+    calc(100% - var(--seal-line)) var(--seal-line),
+    calc(var(--seal-cut) + var(--seal-line) * 0.41) var(--seal-line),
+    var(--seal-line) calc(var(--seal-cut) + var(--seal-line) * 0.41),
+    0 var(--seal-cut)
+  );
+}
 .seal-key .seal-mark {
   position: absolute;
   top: 50%;
@@ -510,18 +529,14 @@ textarea {
   direction: rtl;
 }
 
-/* On a red coat the Key reverses: a carbon plate with a red mark. */
 .seal-key--carbon {
-  --seal-key-field: var(--carbon);
-  --seal-key-ink: var(--red);
+  --seal-key-line: var(--carbon);
+  --seal-key-ink: var(--carbon);
 }
 
-/* One ink for print and monochrome contexts: the plate takes currentColor
-   and the mark shows the surface through it. Set --seal-ground to that
-   surface. */
 .seal-key--mono {
-  --seal-key-field: currentColor;
-  --seal-key-ink: var(--seal-ground, var(--surface-page));
+  --seal-key-line: currentColor;
+  --seal-key-ink: currentColor;
 }
 
 /* A · Roundel. One ink, supplied as an SVG; this class only sizes it. */

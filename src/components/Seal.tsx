@@ -2,21 +2,21 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 /**
- * Labs Key and Roundel. The Key sets the mark live in Aref Ruqaa 700 on a
- * solid red plate; the Roundel uses the supplied one-ink SVG.
+ * Labs Key and Roundel. The Key sets the mark live in Aref Ruqaa 700 inside a
+ * thin red outline; the Roundel uses the supplied one-ink SVG.
  */
 
 interface SealKeyProps {
   /** Plate size in px. The mark reads as a motif below 24. */
   size?: number;
-  /** carbon: the reversed Key for a red coat. mono: one ink, mark knocked out. */
+  /** carbon: one ink on red. mono: inherit the surrounding ink. */
   variant?: "carbon" | "mono";
   /** Hide from assistive tech when a labelled parent already names it. */
   decorative?: boolean;
   className?: string;
 }
 
-/** B · Key — a red plate with the top-left corner cut and a carbon mark. */
+/** B · Key — a red outline with a chamfered top-left corner. */
 export function SealKey({
   size = 40,
   variant,

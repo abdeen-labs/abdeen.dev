@@ -1,7 +1,7 @@
 // Generated brand geometry — do not hand-edit.
 //
 // The عابدين mark (HarfBuzz-shaped from Aref Ruqaa) and the tracked Geist Mono
-// wordmark as raw glyph outlines, plus the Key's solid plate. For renderers
+// wordmark as raw glyph outlines, plus the Key's outline. For renderers
 // that cannot shape Arabic (Satori, canvas): paint these paths directly
 // instead of setting live type. Coordinates are y-down with the mark's
 // baseline at y = 0 — use the bbox, never an em heuristic.
@@ -23,8 +23,9 @@ export const SEAL_KEY = {
   viewBox: [0, 0, 40, 40],
   cut: 10.4,
   markScale: 0.36,
-  // The solid plate: the top-left corner cut by 26% of its height.
+  // Outer silhouette and the even-odd outline.
   platePath: "M10.4 0H40V40H0V10.4Z",
+  ringPath: "M10.4 0H40V40H0V10.4ZM10.81 1H39V39H1V10.81Z",
 } as const;
 
 // Derived — the transform that drops the shaped mark into the 40×40 Key so the

@@ -45,7 +45,7 @@ The site deploys to Cloudflare Workers through Workers Builds on every push to `
 - `worker/` · the Cloudflare Worker for `/api/*` and its upstream allowlist.
 - `scripts/` · build steps that run after `next build`.
 
-The live interface mark `عابدين` is set in Aref Ruqaa 700 on the Key, a solid red plate with its top-left corner cut. `src/lib/seal-geometry.ts` holds the shaped mark, wordmark and Key plate as paths for renderers that cannot set Arabic type.
+The live interface mark `عابدين` is set in Aref Ruqaa 700 on the Key, a fine red outline with its top-left corner cut and lettering that follows the page ink. `src/lib/seal-geometry.ts` holds the shaped mark, wordmark and Key plate as paths for renderers that cannot set Arabic type.
 
 ## License
 
