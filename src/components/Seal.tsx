@@ -54,22 +54,26 @@ interface SealRoundelProps {
   className?: string;
 }
 
-/** A · Roundel — the exact generated asset, red on carbon and on chalk.
- * Never reconstruct its mark, ring type, or baseline in consumer code. */
+/** A · Roundel — the exact generated asset in the page's primary ink: chalk on
+ * carbon, carbon on chalk. Never reconstruct its mark, ring type, or baseline
+ * in consumer code. */
 export function SealRoundel({
   size = 96,
   decorative = false,
   className,
 }: SealRoundelProps) {
   return (
-    <Image
-      className={["seal-roundel", className].filter(Boolean).join(" ")}
-      src="/brand/seal-roundel-red.svg"
-      width={size}
-      height={size}
-      alt={decorative ? "" : "Abdeen Labs engraved roundel seal"}
-      aria-hidden={decorative || undefined}
-      unoptimized
-    />
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcSet="/brand/seal-roundel-carbon.svg" />
+      <Image
+        className={["seal-roundel", className].filter(Boolean).join(" ")}
+        src="/brand/seal-roundel-chalk.svg"
+        width={size}
+        height={size}
+        alt={decorative ? "" : "Abdeen Labs engraved roundel seal"}
+        aria-hidden={decorative || undefined}
+        unoptimized
+      />
+    </picture>
   );
 }
