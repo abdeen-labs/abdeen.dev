@@ -1,9 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import EntryLink from "@/components/EntryLink";
 import Icon from "@/components/Icon";
 import { SealKey } from "@/components/Seal";
-import { apps, projectIndex, tools } from "@/lib/catalog";
-import { identity } from "@/lib/brand";
+import { apps, tools } from "@/lib/catalog";
 
 /** Rows shown in the homepage index; the full index lives on /projects. */
 const INDEX_ROWS = 5;
@@ -15,12 +15,11 @@ export default function HomePage() {
     <div className="site-frame site-frame--wide">
       <section className="home-hero motion-block" aria-labelledby="home-title">
         <div className="home-hero__copy">
-          <span className="page-kicker">{identity.role}</span>
           <h1 id="home-title">Software that stays yours.</h1>
-          <p>{identity.description}</p>
+          <p>Apps and open-source tools with clear privacy boundaries. See what runs on your device and what leaves it.</p>
         </div>
         <div className="home-hero__seal" aria-hidden="true">
-          <SealKey size={176} decorative />
+          <SealKey size={144} decorative />
         </div>
       </section>
 
@@ -31,14 +30,17 @@ export default function HomePage() {
         >
           <div className="project-spotlight__header">
             <span className="page-kicker">Latest release</span>
-            <span className="registry-meta">Live · {spotlight.meta}</span>
+            <span className="registry-meta">{spotlight.meta}</span>
           </div>
-          <span className="project-spotlight__number" aria-hidden="true">
-            01
-          </span>
+          {spotlight.title === "Encore" && (
+            <Image className="project-spotlight__image" src="/projects/encore.webp"
+              width={1180} height={780} alt="Encore Studio with a script, voice settings and recorded takes" />
+          )}
           <div className="project-spotlight__copy">
             <h2>{spotlight.title}</h2>
-            <p>{spotlight.description}</p>
+            <p>{spotlight.title === "Encore"
+                ? "Write a script, generate voices and transcribe audio entirely on your Mac."
+                : spotlight.description}</p>
             <EntryLink item={spotlight} className="text-link project-spotlight__link">
               Explore {spotlight.title}
               <Icon name={spotlight.external ? "arrow-up-right" : "arrow-right"} size={16} />
@@ -48,20 +50,15 @@ export default function HomePage() {
 
         <div className="project-ledger motion-block" style={{ animationDelay: "calc(var(--route-hold) + 140ms)" }}>
           <div className="project-ledger__header">
-            <div>
-              <span className="page-kicker">Studio index</span>
-              <h2>Projects</h2>
-            </div>
-            <span className="registry-meta">{String(apps.length).padStart(2, "0")} active</span>
+            <h2>More apps</h2>
           </div>
           <div className="project-ledger__list">
-            {apps.slice(0, INDEX_ROWS).map((item, index) => (
+            {apps.slice(1, INDEX_ROWS + 1).map((item) => (
               <EntryLink
                 item={item}
                 className="project-ledger__row motion-row"
                 key={item.href}
               >
-                <span className="registry-meta">{String(index + 1).padStart(2, "0")}</span>
                 <span className="project-ledger__name">
                   <strong>{item.title}</strong>
                 </span>
@@ -70,7 +67,6 @@ export default function HomePage() {
               </EntryLink>
             ))}
             <Link href="/projects" className="project-ledger__row project-ledger__row--all motion-row">
-              <span className="registry-meta">{String(projectIndex.length).padStart(2, "0")}</span>
               <span className="project-ledger__name">
                 <strong>View every project</strong>
               </span>
@@ -83,8 +79,7 @@ export default function HomePage() {
 
       <section className="home-tools motion-block" aria-labelledby="home-tools-title" style={{ animationDelay: "calc(var(--route-hold) + 190ms)" }}>
         <div>
-          <span className="page-kicker">Browser tools</span>
-          <h2 id="home-tools-title">Small browser tools that do one job well.</h2>
+          <h2 id="home-tools-title">Browser tools</h2>
         </div>
         <div className="home-tools__list">
           {tools.slice(0, 4).map((tool, index) => (
@@ -94,13 +89,11 @@ export default function HomePage() {
               key={tool.href}
               style={{ animationDelay: `calc(var(--route-hold) + ${230 + index * 45}ms)` }}
             >
-              <span className="registry-meta">{String(index + 1).padStart(2, "0")}</span>
               <span>{tool.title}</span>
               <Icon name="arrow-right" size={16} />
             </Link>
           ))}
           <Link href="/tools" className="home-tool-row home-tool-row--all motion-row" style={{ animationDelay: "calc(var(--route-hold) + 410ms)" }}>
-            <span className="registry-meta">{String(tools.length).padStart(2, "0")}</span>
             <span>View every tool</span>
             <Icon name="arrow-right" size={16} />
           </Link>
