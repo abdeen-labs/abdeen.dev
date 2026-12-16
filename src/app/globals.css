@@ -139,9 +139,9 @@
 
   --tracking-wordmark: 0.22em;
   --tracking-micro: 0.11em;
-  --tracking-display: -0.055em; /* display lines and display numerals */
+  --tracking-display: -0.04em;
   --tracking-heading: -0.015em;
-  --leading-display: 0.9;
+  --leading-display: 1.05;
   --leading-heading: 1.08;
   --leading-text: 1.6;
   --leading-mono: 1.45;
@@ -342,8 +342,8 @@ textarea {
     font-family: var(--font-display-stack);
     font-weight: 750;
     font-size: var(--fs-h1);
-    line-height: 1.05;
-    letter-spacing: -.04em;
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
     color: var(--ink-primary);
   }
 
@@ -530,11 +530,9 @@ textarea {
   --seal-key-ink: currentColor;
 }
 
-/* A · Roundel. One ink, supplied as an SVG; this class only sizes it. */
+/* SealRoundel supplies the dimensions. Keep the image flush with its picture. */
 .seal-roundel {
-  display: inline-block;
-  width: 96px;
-  height: 96px;
+  display: block;
 }
 
 /* ─── Plates ─────────────────────────────────────────────────────── */

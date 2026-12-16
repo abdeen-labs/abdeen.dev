@@ -2,7 +2,7 @@
 
 Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts the project index, the privacy policy, and browser tools; each app has its own site at `<app>.abdeen.dev`.
 
-Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface implements **Solid** (release 6.0), the shared Abdeen brand system: three coats on one hue (red, carbon and chalk) and one neutral ramp, solid 8px bars for structure, and the official Iconoir React package. Carbon is the default ground; chalk follows the operating system's light preference.
+Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface uses fine rules for structure, mixed-case Schibsted Grotesk 750 display headings (−0.04em tracking, 1.05 line height) and the official Iconoir React package. Carbon is the default ground. Chalk follows the operating system’s light preference.
 
 `src/lib/brand.ts` holds the brand copy used across the site.
 
