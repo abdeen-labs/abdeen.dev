@@ -14,7 +14,57 @@ export const metadata: Metadata = {
 const CURTAIN_EDGE = "M58 0C52 28 45 56 40 76C36 94 30 112 26 130";
 const CURTAIN_FOLDS = "M20 0C20 30 26 58 38 76M40 0C38 30 36 56 39 76M37 82C33 100 22 116 12 130";
 
+/** The editor's three audio lanes, as bar heights along the timeline. */
+const YOINK_LANES = [
+  { y: 74, bars: [2, 2, 3, 2, 4, 3, 2, 3, 2, 2, 3, 4, 3, 2, 2, 3, 2, 4, 3, 2, 2, 3, 2, 3, 4, 2, 3, 2, 2, 2] },
+  { y: 93, bars: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 6, 9, 7, 10, 6, 2, 8, 10, 5, 7, 3, 2] },
+  { y: 112, bars: [2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 10, 14, 12, 15, 9, 13, 11, 8, 12, 6, 2, 2, 13, 15, 10, 3, 2, 2] },
+];
+/** The kept part of the clip, in the drawing's units. */
+const YOINK_KEPT = { from: 50, to: 170 };
+
 function ProjectMark({ href }: { href: string }) {
+  if (href === "https://yoink.abdeen.dev") {
+    return (
+      <div className={`${styles.mark} ${styles.markYoink}`} aria-hidden="true">
+        <svg viewBox="0 0 218 130">
+          <rect className={styles.clipStrip} x="18" y="22" width="182" height="26" rx="5" />
+          <rect
+            className={styles.clipKept}
+            x={YOINK_KEPT.from}
+            y="19"
+            width={YOINK_KEPT.to - YOINK_KEPT.from}
+            height="32"
+            rx="7"
+          />
+          <path
+            className={styles.clipGrip}
+            d={`M${YOINK_KEPT.from + 6} 30V40M${YOINK_KEPT.to - 6} 30V40`}
+          />
+          {YOINK_LANES.map((lane) =>
+            lane.bars.map((height, index) => {
+              const x = 21 + index * 6;
+              const kept = x >= YOINK_KEPT.from && x <= YOINK_KEPT.to;
+              return (
+                <rect
+                  className={kept ? styles.laneKept : styles.laneCut}
+                  key={`${lane.y}-${index}`}
+                  x={x}
+                  y={lane.y - height / 2}
+                  width="2.5"
+                  height={height}
+                  rx="1.25"
+                />
+              );
+            }),
+          )}
+          <path className={styles.playhead} d="M86 14V122" />
+          <circle className={styles.playheadKnob} cx="86" cy="13" r="3" />
+        </svg>
+      </div>
+    );
+  }
+
   if (href === "https://encore.abdeen.dev") {
     return (
       <div className={`${styles.mark} ${styles.markEncore}`} aria-hidden="true">

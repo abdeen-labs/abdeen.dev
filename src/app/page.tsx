@@ -8,8 +8,25 @@ import { apps, tools } from "@/lib/catalog";
 /** Rows shown in the homepage index; the full index lives on /projects. */
 const INDEX_ROWS = 5;
 
+/** The spotlight's screenshot, for the apps that have one, by title. */
+const SPOTLIGHT_IMAGES: Record<string, { src: string; width: number; height: number; alt: string }> = {
+  Yoink: {
+    src: "/projects/yoink.webp",
+    width: 1180,
+    height: 738,
+    alt: "The Yoink editor with a 1080p60 Geometry Dash clip open, showing the video above a timeline trimmed to 27.5 of 30 seconds and a waveform lane each for Game, Comms turned down to -8 dB, and Mic.",
+  },
+  Encore: {
+    src: "/projects/encore.webp",
+    width: 1180,
+    height: 780,
+    alt: "Encore Studio with a script, voice settings and recorded takes",
+  },
+};
+
 export default function HomePage() {
   const spotlight = apps[0];
+  const spotlightImage = SPOTLIGHT_IMAGES[spotlight.title];
 
   return (
     <div className="site-frame site-frame--wide">
@@ -32,9 +49,14 @@ export default function HomePage() {
             <span className="page-kicker">Latest release</span>
             <span className="registry-meta">{spotlight.meta}</span>
           </div>
-          {spotlight.title === "Encore" && (
-            <Image className="project-spotlight__image" src="/projects/encore.webp"
-              width={1180} height={780} alt="Encore Studio with a script, voice settings and recorded takes" />
+          {spotlightImage && (
+            <Image
+              className="project-spotlight__image"
+              src={spotlightImage.src}
+              width={spotlightImage.width}
+              height={spotlightImage.height}
+              alt={spotlightImage.alt}
+            />
           )}
           <div className="project-spotlight__copy">
             <h2>{spotlight.title}</h2>

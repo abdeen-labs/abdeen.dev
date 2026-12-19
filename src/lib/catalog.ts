@@ -49,6 +49,16 @@ export interface CatalogEntry {
 // entries included.
 const allApps: CatalogEntry[] = [
   {
+    title: "Yoink",
+    description:
+      "Instant-replay clipper for Windows 11. Keeps the last 5 to 600 seconds in memory and saves an MP4 on a hotkey, with separate Game, Comms, and Mic tracks. Includes a clip library, editor, and export to a chosen file size.",
+    href: "https://yoink.abdeen.dev",
+    meta: "Windows",
+    external: true,
+    privacy:
+      "Your clips and settings stay on your PC, with no account and no telemetry. The background recorder never connects to the network. Yoink goes online only when the window opens to check for updates by reading a small file from its GitHub release. When an update is available, Yoink downloads it from GitHub, verifies it, and installs it in place. You can turn off update checks.",
+  },
+  {
     title: "Encore",
     description:
       "Local voice AI for the Mac. Text to speech, voice cloning, voice design, voice changing, multi-speaker scripts, and transcription, all on your own machine.",
