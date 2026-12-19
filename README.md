@@ -49,4 +49,4 @@ The live interface mark `عابدين` is set in Aref Ruqaa 700 on the Key, a fi
 
 ## License
 
-Content and branding are © Jaafar Abdeen. Fonts are licensed under the SIL OFL. See individual tool pages for third-party data credits (EFF word list, BIP-39, MusicBrainz/Cover Art Archive).
+Content and branding are © Abdeen Industries. Fonts are licensed under the SIL OFL. See individual tool pages for third-party data credits (EFF word list, BIP-39, MusicBrainz/Cover Art Archive).
