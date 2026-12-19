@@ -56,7 +56,7 @@ const allApps: CatalogEntry[] = [
     meta: "Windows",
     external: true,
     privacy:
-      "Your clips and settings stay on your PC, with no account and no telemetry. The background recorder never connects to the network. Yoink goes online only when the window opens to check for updates by reading a small file from its GitHub release. When an update is available, Yoink downloads it from GitHub, verifies it, and installs it in place. You can turn off update checks.",
+      "Your clips and settings stay on your PC, with no account and no telemetry. Yoink checks GitHub once a day for a new version, and you can turn that off. It downloads updates from GitHub when you choose to install them. GitHub sees your IP address when Yoink connects to it.",
   },
   {
     title: "Encore",

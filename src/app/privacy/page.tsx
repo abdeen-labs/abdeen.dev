@@ -23,7 +23,7 @@ const sitesEntry: PrivacyEntry = {
   meta: "Websites",
   href: "/privacy",
   privacy:
-    "Our sites collect only anonymous stats on page views, link clicks, and performance using Umami, which we host at stats.abdeen.industries. We use no cookies, cross-site tracking, or ads.",
+    "Our sites collect only anonymous stats on page views, link and button clicks, and performance using Umami, which we host at stats.abdeen.industries. We use no cookies, cross-site tracking, or ads.",
 };
 
 const privacyEntries = [sitesEntry, ...apps, ...tools].filter(
