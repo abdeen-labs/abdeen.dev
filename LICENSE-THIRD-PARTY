@@ -108,10 +108,51 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
-GitHub mark
------------
+Iconoir
+-------
 
-The GitHub mark in web/templates/icons.html (i-github) is GitHub's, from
-Primer Octicons (https://github.com/primer/octicons). It links to Hark's
-repository, as GitHub's logo guidelines allow, and isn't covered by the
-licenses above.
+The icons are from Iconoir (https://iconoir.com), through its iconoir-react
+package.
+
+MIT License
+
+Copyright (c) 2021 Luca Burgio (Iconoir)
+Copyright (c) 2021 Daniel Martin (iconoir-react)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Word lists
+----------
+
+The password generator uses these lists, in public/data/pwgen.
+
+common-words.txt
+From Public Domain Word Lists by Michael Wehar
+(https://github.com/MichaelWehar/Public-Domain-Word-Lists). Public domain.
+
+eff-large.txt
+The EFF Large Wordlist for Passphrases, by the Electronic Frontier Foundation
+(https://www.eff.org/dice), with the dice numbers removed. Creative Commons
+Attribution 3.0 United States (https://creativecommons.org/licenses/by/3.0/us/).
+
+bip39.txt
+The English word list from BIP-39 by Marek Palatinus, Pavol Rusnak, Aaron
+Voisine, and Sean Bowe (https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
+MIT License, with the same terms as Iconoir above.
