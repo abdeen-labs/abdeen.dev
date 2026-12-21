@@ -3,12 +3,13 @@ import Icon from "@/components/Icon";
 import ScrambledText from "@/components/ScrambledText";
 import { SealKey } from "@/components/Seal";
 import { identity, industries } from "@/lib/brand";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "About Abdeen Labs, the open-source and experimental division of Abdeen Industries.",
-  alternates: { canonical: "https://abdeen.dev/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

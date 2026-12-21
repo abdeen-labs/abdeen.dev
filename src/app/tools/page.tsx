@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { tools } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tools",
   description: "Small, focused browser tools from Abdeen Labs.",
-  alternates: { canonical: "https://abdeen.dev/tools" },
-};
+  path: "/tools",
+});
 
 export default function ToolsPage() {
   return (

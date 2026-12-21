@@ -59,8 +59,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${identity.studio} · ${identity.positioning}`,
-    description:
-      "Private software. No account. Open source.",
+    description: identity.description,
   },
   robots: {
     index: true,

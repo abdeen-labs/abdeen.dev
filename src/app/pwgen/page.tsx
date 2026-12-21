@@ -1,20 +1,17 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
 import ToolPageShell from '@/components/ToolPageShell';
+import { pageMetadata } from '@/lib/metadata';
 import PasswordGenerator from './PasswordGenerator';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Password Generator',
   description:
     'Generate classic Apple Keychain-style memorable passwords or diceware passphrases from the EFF Large and BIP-39 word lists, with live entropy calculations in bits.',
-  alternates: { canonical: 'https://abdeen.dev/pwgen' },
-  openGraph: {
-    title: 'Password Generator · Abdeen Labs',
-    description:
-      'Memorable passwords and diceware passphrases with an entropy estimate for every result.',
-    url: 'https://abdeen.dev/pwgen',
-  },
-};
+  shareDescription:
+    'Memorable passwords and diceware passphrases with an entropy estimate for every result.',
+  path: '/pwgen',
+});
 
 export default function PasswordGeneratorPage() {
   return (

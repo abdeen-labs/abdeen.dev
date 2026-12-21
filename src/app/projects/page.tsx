@@ -3,12 +3,13 @@ import EntryLink from "@/components/EntryLink";
 import Icon from "@/components/Icon";
 import { projectIndex } from "@/lib/catalog";
 import styles from "./projects.module.css";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description: "Apps, utilities, and experiments from Abdeen Labs.",
-  alternates: { canonical: "https://abdeen.dev/projects" },
-};
+  path: "/projects",
+});
 
 /** The left stage curtain, drawn back at its tie; the right is it mirrored. */
 const CURTAIN_EDGE = "M58 0C52 28 45 56 40 76C36 94 30 112 26 130";

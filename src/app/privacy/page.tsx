@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { apps, tools, type CatalogEntry } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/metadata";
 
 const INTRO =
   "See where your data stays and what gets sent when you use our sites, apps, and tools.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: INTRO,
-  alternates: { canonical: "https://abdeen.dev/privacy" },
-};
+  path: "/privacy",
+});
 
-const LAST_UPDATED = "December 18, 2026";
+const LAST_UPDATED = "December 21, 2026";
 
 type PrivacyEntry = Pick<CatalogEntry, "title" | "meta" | "href" | "privacyUrl"> & {
   privacy: string;
@@ -23,7 +24,7 @@ const sitesEntry: PrivacyEntry = {
   meta: "Websites",
   href: "/privacy",
   privacy:
-    "Our sites collect only anonymous stats on page views, link and button clicks, and performance using Umami, which we host at stats.abdeen.industries. We use no cookies, cross-site tracking, or ads.",
+    "Our sites use Umami, which we host at stats.abdeen.industries, to record anonymous page views, link and button clicks, and page performance. On a not-found page, Umami also records the missing address and the page that linked to it. We use no cookies, cross-site tracking, or ads.",
 };
 
 const privacyEntries = [sitesEntry, ...apps, ...tools].filter(

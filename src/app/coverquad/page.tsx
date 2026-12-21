@@ -1,19 +1,16 @@
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/ToolPageShell';
+import { pageMetadata } from '@/lib/metadata';
 import CoverQuad from './CoverQuad';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'CoverQuad',
   description:
     'Apple killed off the classic 2×2 album-art playlist cover, so we brought it back. Drop in four album covers—or search the Cover Art Archive—and export a single square PNG up to 3000 px.',
-  alternates: { canonical: 'https://abdeen.dev/coverquad' },
-  openGraph: {
-    title: 'CoverQuad · Abdeen Labs',
-    description:
-      'Rebuild the classic 2×2 playlist cover. Four covers in, one square PNG out at up to 3000 px.',
-    url: 'https://abdeen.dev/coverquad',
-  },
-};
+  shareDescription:
+    'Rebuild the classic 2×2 playlist cover. Four covers in, one square PNG out at up to 3000 px.',
+  path: '/coverquad',
+});
 
 export default function CoverQuadPage() {
   return (

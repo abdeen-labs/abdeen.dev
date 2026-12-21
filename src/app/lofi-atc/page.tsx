@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ToolPageShell from "@/components/ToolPageShell";
 import { entryEnabled } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/metadata";
 import LofiAtcRadio from "./LofiAtcRadio";
 
 // Toggled via `enabled` on the /lofi-atc entry in src/lib/catalog.ts, which
@@ -9,19 +10,14 @@ import LofiAtcRadio from "./LofiAtcRadio";
 const ENABLED = entryEnabled("/lofi-atc");
 
 export const metadata: Metadata = ENABLED
-  ? {
-      title: "Lo-fi ATC Radio",
-      description:
-        "Lo-fi beats mixed with the live JFK Tower air-traffic feed. Two streams, one mix, independent volume per channel.",
-      alternates: { canonical: "https://abdeen.dev/lofi-atc" },
-      openGraph: {
-        title: "Lo-fi ATC Radio · Abdeen Labs",
-        description:
-          "Lo-fi beats mixed with the live JFK Tower air-traffic feed. Two streams, one mix.",
-        url: "https://abdeen.dev/lofi-atc",
-        type: "website",
-      },
-    }
+  ? pageMetadata({
+    title: "Lo-fi ATC Radio",
+    description:
+      "Lo-fi beats mixed with the live JFK Tower air-traffic feed. Two streams, one mix, independent volume per channel.",
+    shareDescription:
+      "Lo-fi beats mixed with the live JFK Tower air-traffic feed. Two streams, one mix.",
+    path: "/lofi-atc",
+  })
   : { robots: { index: false, follow: false } };
 
 export default function LofiAtcPage() {
