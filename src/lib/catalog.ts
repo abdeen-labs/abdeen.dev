@@ -76,12 +76,12 @@ const allApps: CatalogEntry[] = [
     meta: "macOS",
     external: true,
     privacy:
-      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic goes to your own remotes, and AI requests go only to a provider you add. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub only adds pull requests, checks and notifications. Espalier checks updates.abdeen.industries once a day.",
+      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic goes to your own remotes, and AI requests go only to a provider you add. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub only adds pull requests, checks and notifications. For updates, Espalier contacts updates.abdeen.industries when you check manually, once a day if you turn on automatic checks, and to download an update you install.",
   },
   {
     title: "Pocketful",
     description:
-      "Create Apple Wallet passes with an AI agent and send them to your iPhone through Hark.",
+      "Create Apple Wallet passes with an AI agent and send them to your iPhone through Hark. Pocketful is an internal Abdeen Labs tool with public source.",
     href: "https://pocketful.abdeen.dev",
     meta: "Apple Wallet",
     external: true,

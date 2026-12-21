@@ -308,7 +308,7 @@ export default function TwoFactorQR() {
               </div>
             )}
           </div>
-          <span className="micro-label">Runs entirely in your browser. Nothing is saved or sent.</span>
+          <span className="micro-label">Your secret stays in this browser and is never saved or sent.</span>
         </div>
       </div>
     </div>
