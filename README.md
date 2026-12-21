@@ -39,7 +39,7 @@ The site deploys to Cloudflare Workers through Workers Builds on every push to `
 - `src/app/globals.css` · coat and role tokens, site layouts, and shared tool controls.
 - `src/app/font-files/` · canonical local webfonts loaded through `next/font/local`.
 - `public/brand/` · generated Labs assets: lockups, the mark, the Key and the Roundel.
-- `src/app/icon.svg`, `src/app/opengraph-image.png` · the generated favicon and site card.
+- `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/opengraph-image.png` · the generated favicons and site card.
 - `public/data/` · word lists and lookup data fetched by the tools at runtime.
 - `public/_headers`, `public/_redirects` · response headers and redirects for the static assets.
 - `worker/` · the Cloudflare Worker for `/api/*` and its upstream allowlist.
