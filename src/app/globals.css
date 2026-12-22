@@ -140,6 +140,8 @@
   --tracking-wordmark: 0.22em;
   --tracking-micro: 0.11em;
   --tracking-display: -0.04em;
+  /* Gives back what the display tracking takes from both sides of a space. */
+  --word-spacing-display: 0.08em;
   --tracking-heading: -0.015em;
   --leading-display: 1.05;
   --leading-heading: 1.08;
@@ -344,6 +346,7 @@ textarea {
     font-size: var(--fs-h1);
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
+    word-spacing: var(--word-spacing-display);
     color: var(--ink-primary);
   }
 
