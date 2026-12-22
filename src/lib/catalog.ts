@@ -76,7 +76,7 @@ const allApps: CatalogEntry[] = [
     meta: "macOS",
     external: true,
     privacy:
-      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic goes to your own remotes, and AI requests go only to a provider you add. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub only adds pull requests, checks and notifications. For updates, Espalier contacts updates.abdeen.industries when you check manually, once a day if you turn on automatic checks, and to download an update you install.",
+      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic, including Git LFS files, goes to your own remotes, and AI requests go only to a provider you add. If your Mac’s network settings use automatic proxy discovery or a proxy configuration file, Espalier looks up those proxy settings for Git. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub adds pull requests, checks and notifications, and Espalier loads any images in pull request descriptions. For updates, Espalier contacts updates.abdeen.industries when you check manually, once a day if you turn on automatic checks, and to download an update you install.",
   },
   {
     title: "Pocketful",
