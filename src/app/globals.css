@@ -1670,18 +1670,27 @@ a:focus-visible [data-icon="arrow-up-right"] {
   border-bottom: 1px solid var(--rule);
   color: var(--ink-primary);
   text-decoration: none;
-  transition-property: background-color, color;
+  transition-property: color;
   transition-duration: var(--duration-hover);
   transition-timing-function: var(--ease-flat);
 }
 
-.project-ledger__row:hover,
-.project-ledger__row:focus-visible {
-  background: var(--surface-card);
+.project-ledger__row > .registry-meta {
+  transition: color var(--duration-hover) var(--ease-flat);
 }
 
+/* The hovered row keeps its ink while the others recede. */
+@media (hover: hover) {
+  .project-ledger__list:hover .project-ledger__row:not(:hover, :focus-visible),
+  .project-ledger__list:hover .project-ledger__row:not(:hover, :focus-visible) > .registry-meta {
+    color: var(--ink-structure);
+  }
+}
+
+/* The inset is the arrow's hover travel, so it stops at the end of the rule. */
 .project-ledger__row > [data-icon] {
   justify-self: end;
+  margin-right: 4px;
 }
 
 .project-ledger__name strong {
@@ -1718,16 +1727,22 @@ a:focus-visible [data-icon="arrow-up-right"] {
   border-bottom: 1px solid var(--rule);
   color: var(--ink-primary);
   text-decoration: none;
-  transition-property: background-color, color, padding-left;
+  transition-property: color;
   transition-duration: var(--duration-hover);
   transition-timing-function: var(--ease-flat);
 }
 
-.home-tool-row:hover,
-.home-tool-row:focus-visible {
-  padding-left: 8px;
-  background: var(--surface-card);
+@media (hover: hover) {
+  .home-tools__list:hover .home-tool-row:not(:hover, :focus-visible) {
+    color: var(--ink-structure);
+  }
 }
+
+.home-tool-row > [data-icon] {
+  justify-self: end;
+  margin-right: 4px;
+}
+
 .home-tool-row--all { color: var(--ink-primary); }
 
 /* The footer supplies the final divider. */
