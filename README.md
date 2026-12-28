@@ -1,6 +1,6 @@
 # abdeen.dev
 
-Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts the project index, the privacy policy, and browser tools; each app has its own site at `<app>.abdeen.dev`.
+Private software. Clear boundaries. This repository powers [abdeen.dev](https://abdeen.dev), the home of Abdeen Labs, the open-source and experimental division of Abdeen Industries. It hosts the project index, the privacy policy for the websites, and browser tools; each app has its own site, with its own privacy policy, at `<app>.abdeen.dev`.
 
 Built with [Next.js](https://nextjs.org) (App Router), Tailwind CSS v4, and TypeScript, exported as a static site and served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/). The interface uses fine rules for structure, mixed-case Schibsted Grotesk 750 display headings (−0.04em tracking, 1.05 line height) and the official Iconoir React package. Carbon is the default ground. Chalk follows the operating system’s light preference.
 

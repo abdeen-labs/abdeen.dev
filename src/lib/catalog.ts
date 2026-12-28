@@ -35,12 +35,10 @@ export interface CatalogEntry {
   sitemapPriority?: number;
   /** Plain-language boundary shown on the /tools registry. */
   boundary?: string;
-  /** The entry's paragraph on /privacy: where its data lives, then only what
-   *  leaves the device or server. Every app has one; a tool has one only
-   *  when something leaves the browser. */
+  /** A tool's paragraph on /privacy: what leaves the browser. A tool where
+   *  nothing does has none. */
   privacy?: string;
-  /** A policy the product keeps on its own site. /privacy links the address
-   *  where the paragraph names it. */
+  /** An app's privacy policy, on the app's own site. /privacy links to it. */
   privacyUrl?: string;
 }
 
@@ -55,8 +53,7 @@ const allApps: CatalogEntry[] = [
     href: "https://yoink.abdeen.dev",
     meta: "Windows",
     external: true,
-    privacy:
-      "Your clips and settings stay on your PC, with no account and no telemetry. Yoink checks GitHub once a day for a new version, and you can turn that off. It downloads updates from GitHub when you choose to install them. GitHub sees your IP address when Yoink connects to it.",
+    privacyUrl: "https://yoink.abdeen.dev/privacy",
   },
   {
     title: "Encore",
@@ -65,8 +62,7 @@ const allApps: CatalogEntry[] = [
     href: "https://encore.abdeen.dev",
     meta: "macOS",
     external: true,
-    privacy:
-      "Your work stays on your Mac, with no account needed. Encore connects only to Hugging Face to download the models you choose and check any token you add for a restricted model, and to updates.abdeen.industries to check for updates by sending only Encore’s version.",
+    privacyUrl: "https://encore.abdeen.dev/privacy",
   },
   {
     title: "Espalier",
@@ -75,8 +71,7 @@ const allApps: CatalogEntry[] = [
     href: "https://espalier.abdeen.dev",
     meta: "macOS",
     external: true,
-    privacy:
-      "Espalier runs on your Mac without an account or analytics, and your tokens, API keys and passwords stay in your Mac’s Keychain. Git traffic, including Git LFS files, goes to your own remotes, and AI requests go only to a provider you add. If your Mac’s network settings use automatic proxy discovery or a proxy configuration file, Espalier looks up those proxy settings for Git. Whenever you browse commits, Espalier sends commit authors’ email addresses to GitHub’s avatar service to show profile pictures. Signing in to GitHub adds pull requests, checks and notifications, and Espalier loads any images in pull request descriptions. For updates, Espalier contacts updates.abdeen.industries when you check manually, once a day if you turn on automatic checks, and to download an update you install.",
+    privacyUrl: "https://espalier.abdeen.dev/privacy",
   },
   {
     title: "Pocketful",
@@ -85,8 +80,7 @@ const allApps: CatalogEntry[] = [
     href: "https://pocketful.abdeen.dev",
     meta: "Apple Wallet",
     external: true,
-    privacy:
-      "Your pass data lives on your own server, and anything you share with an AI client to describe a pass is covered by that client’s privacy policy. If you turn on Hark delivery, the pass description and download link go through your Hark server and Apple’s push network, which also carries pass update notifications.",
+    privacyUrl: "https://pocketful.abdeen.dev/privacy",
   },
   {
     title: "Hark",
@@ -95,8 +89,7 @@ const allApps: CatalogEntry[] = [
     href: "https://hark.abdeen.dev",
     meta: "iOS",
     external: true,
-    privacy:
-      "Your data lives on your own server and database, and Abdeen Labs runs no Hark server. Hark sends notifications to your devices through Apple’s push network and sends replies to the webhook callback URLs you set.",
+    privacyUrl: "https://hark.abdeen.dev/privacy",
   },
   {
     title: "Frost",
@@ -105,8 +98,7 @@ const allApps: CatalogEntry[] = [
     href: "https://frost.abdeen.dev",
     meta: "macOS",
     external: true,
-    privacy:
-      "Frost runs on your Mac, collects nothing, and needs no account. It goes online only to check updates.abdeen.industries for updates and download them from GitHub.",
+    privacyUrl: "https://frost.abdeen.dev/privacy",
   },
   {
     title: "Hush",
@@ -115,8 +107,7 @@ const allApps: CatalogEntry[] = [
     href: "https://hush.abdeen.dev",
     meta: "iOS",
     external: true,
-    privacy:
-      "Hush works offline without an account or analytics. Everything stays on your device.",
+    privacyUrl: "https://hush.abdeen.dev/privacy",
   },
   {
     title: "SafeStay Scanner",
@@ -141,8 +132,6 @@ const allApps: CatalogEntry[] = [
     href: "https://strobefast.app",
     meta: "strobefast.app",
     external: true,
-    privacy:
-      "Strobe has its own privacy policy at strobefast.app/privacy.",
     privacyUrl: "https://strobefast.app/privacy",
   },
 ];

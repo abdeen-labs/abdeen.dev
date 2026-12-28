@@ -1,94 +1,64 @@
 import type { Metadata } from "next";
-import { apps, tools, type CatalogEntry } from "@/lib/catalog";
+import { apps, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
-const INTRO =
-  "See where your data stays and what gets sent when you use our sites, apps, and tools.";
+/** What every abdeen.dev site counts. The app sites link here for it. */
+const NOTICE =
+  "abdeen.dev and every site under it collect anonymous usage stats with no cookies. This applies to the websites only.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: INTRO,
+  description: NOTICE,
   path: "/privacy",
 });
 
-const LAST_UPDATED = "December 21, 2026";
-
-type PrivacyEntry = Pick<CatalogEntry, "title" | "meta" | "href" | "privacyUrl"> & {
-  privacy: string;
-};
-
-/** One entry for abdeen.dev and every app's own site: they all count visits
- *  the same way and collect nothing else. */
-const sitesEntry: PrivacyEntry = {
-  title: "abdeen.dev and our app sites",
-  meta: "Websites",
-  href: "/privacy",
-  privacy:
-    "Our sites use Umami, which we host at stats.abdeen.industries, to record anonymous page views, link and button clicks, and page performance. On a not-found page, Umami also records the missing address and the page that linked to it. We use no cookies, cross-site tracking, or ads.",
-};
-
-const privacyEntries = [sitesEntry, ...apps, ...tools].filter(
-  (entry): entry is PrivacyEntry => Boolean(entry.privacy),
-);
-
-/** The anchor each entry's own page links to: its route for pages of this
- *  site, its title for apps on their own sites (espalier.abdeen.dev →
- *  #espalier). */
-const slugOf = (entry: PrivacyEntry) =>
-  entry.href === "/privacy"
-    ? "site"
-    : entry.href.startsWith("/")
-      ? entry.href.slice(1)
-      : entry.title.toLowerCase();
-
-/** The entry's paragraph, with its own policy's address made a link. */
-function Summary({ entry }: { entry: PrivacyEntry }) {
-  const address = entry.privacyUrl?.replace(/^https:\/\//, "");
-  if (!entry.privacyUrl || !address || !entry.privacy.includes(address)) {
-    return <p>{entry.privacy}</p>;
-  }
-  const [before, after] = entry.privacy.split(address);
-  return (
-    <p>
-      {before}
-      <a
-        href={entry.privacyUrl}
-        data-umami-event="privacy"
-        data-umami-event-app={entry.title.toLowerCase()}
-      >
-        {address}
-      </a>
-      {after}
-    </p>
-  );
-}
+const LAST_UPDATED = "December 28, 2026";
 
 export default function PrivacyPage() {
   return (
     <div className="site-frame site-frame--reading privacy-page">
       <header className="privacy-intro motion-block">
         <h1>Privacy policy</h1>
-        <p>{INTRO}</p>
+        <p>{NOTICE}</p>
         <p className="privacy-updated">Last updated {LAST_UPDATED}</p>
       </header>
 
-      <section className="privacy-details" aria-labelledby="privacy-details-title">
-        <h2 id="privacy-details-title">Websites and products</h2>
+      <section className="privacy-details motion-block" aria-labelledby="privacy-tools-title">
+        <h2 id="privacy-tools-title">Browser tools</h2>
+        <p className="privacy-details__lead">
+          The browser tools run in your browser, and what you put in them stays there, except as listed below.
+        </p>
         <div className="privacy-details__list">
-          {privacyEntries.map((entry, index) => (
-            <article
-              id={slugOf(entry)}
-              className="privacy-detail motion-row"
-              key={entry.href}
-              style={{
-                animationDelay: `calc(var(--route-hold) + ${80 + index * 45}ms)`,
-              }}
-            >
-              <div className="privacy-detail__heading">
-                <h3>{entry.title}</h3>
-                <span className="registry-meta">{entry.meta}</span>
-              </div>
-              <Summary entry={entry} />
+          {tools
+            .filter((tool) => tool.privacy)
+            .map((tool) => (
+              <article id={tool.href.slice(1)} className="privacy-detail" key={tool.href}>
+                <h3>{tool.title}</h3>
+                <p>{tool.privacy}</p>
+              </article>
+            ))}
+        </div>
+      </section>
+
+      <section className="privacy-details motion-block" aria-labelledby="privacy-apps-title">
+        <h2 id="privacy-apps-title">Apps</h2>
+        <p className="privacy-details__lead">
+          Each app has its own privacy policy on its own site.
+        </p>
+        <div className="privacy-details__list">
+          {/* The ids keep older links to an app's part of this page working. */}
+          {apps.map((app) => (
+            <article id={app.title.toLowerCase()} className="privacy-detail" key={app.href}>
+              <h3>{app.title}</h3>
+              <p>
+                <a
+                  href={app.privacyUrl}
+                  data-umami-event="privacy"
+                  data-umami-event-app={app.title.toLowerCase()}
+                >
+                  {app.privacyUrl?.replace("https://", "")}
+                </a>
+              </p>
             </article>
           ))}
         </div>
