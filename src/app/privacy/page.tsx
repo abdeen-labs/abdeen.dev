@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { apps, tools } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
-/** What every abdeen.dev site counts. The app sites link here for it. */
+/** What every site counts, the ones on other domains by name. The app sites link here for it. */
 const NOTICE =
-  "abdeen.dev and every site under it collect anonymous usage stats with no cookies. This applies to the websites only.";
+  "abdeen.dev, every site under it, getworkouts.app, and strobefast.app collect anonymous usage stats with no cookies. This applies to the websites only.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
