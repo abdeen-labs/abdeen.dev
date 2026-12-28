@@ -3,7 +3,9 @@
 import { usePathname } from "next/navigation";
 import Icon from "@/components/Icon";
 import { SealRoundel } from "@/components/Seal";
-import { identity } from "@/lib/brand";
+import { identity, industries } from "@/lib/brand";
+
+const [beforeName, afterName] = identity.endorsement.split(industries.name);
 
 export default function SiteFooter() {
   const pathname = usePathname();
@@ -20,7 +22,20 @@ export default function SiteFooter() {
         <div>
           <span className="wordmark">Abdeen Labs</span>
           <span className="site-footer__meta">{identity.studio} — EST {identity.established}</span>
-          <span className="site-footer__meta">{identity.endorsement}</span>
+          <span className="site-footer__meta">
+            {beforeName}
+            <a
+              href={industries.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer__parent"
+              data-umami-event="industries"
+              data-umami-event-location="footer"
+            >
+              {industries.name}
+            </a>
+            {afterName}
+          </span>
         </div>
       </div>
       <nav className="site-footer__links" aria-label="Elsewhere">

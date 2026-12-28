@@ -1785,6 +1785,17 @@ a:focus-visible [data-icon="arrow-up-right"] {
   color: var(--ink-dim);
 }
 
+.site-footer__parent {
+  color: inherit;
+  text-decoration: underline var(--red);
+  text-underline-offset: 3px;
+}
+
+.site-footer__parent:hover,
+.site-footer__parent:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
 .registry-intro,
 .document-intro {
   display: flex;
