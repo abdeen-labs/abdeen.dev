@@ -32,7 +32,7 @@ export default function HomePage() {
     <div className="site-frame site-frame--wide">
       <section className="home-hero motion-block" aria-labelledby="home-title">
         <div className="home-hero__copy">
-          <h1 id="home-title">Open-source apps and browser tools.</h1>
+          <h1 id="home-title">Software that stays yours.</h1>
           <p>Software from Abdeen Labs. Each release states what runs on your device, what goes online, and why.</p>
         </div>
         <div className="home-hero__seal" aria-hidden="true">

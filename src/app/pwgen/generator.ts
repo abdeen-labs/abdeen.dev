@@ -88,18 +88,22 @@ export function capitalize(s: string): string {
 
 // ── Entropy ──
 
-export function calcMemorableEntropy(pool13: number, pool8: number, passwordLength: number, useLeet: boolean): number {
-  const genEntropy =
+/** Bits in the generator's own random choices. Its length adds none: whoever guesses knows the format. */
+export function calcMemorableEntropy(pool13: number, pool8: number, leetBits = 0): number {
+  return Math.round(
     Math.log2(pool13) +
-    Math.log2(pool8) +
-    Math.log2(900000) +
-    Math.log2(SPECIAL_CHARACTERS.length) +
-    (useLeet ? 4 : 0);
+      Math.log2(pool8) +
+      Math.log2(900000) +
+      Math.log2(SPECIAL_CHARACTERS.length) +
+      leetBits,
+  );
+}
 
-  const charsetSize = 26 + 26 + 10 + SPECIAL_CHARACTERS.length;
-  const charEntropy = Math.log2(charsetSize) * passwordLength;
-
-  return Math.round(Math.max(genEntropy, charEntropy * 0.4));
+/** Each mapped letter is swapped or kept at random, which adds nothing when `probability` is 0 or 1. */
+export function calcLeetBits(words: string, probability: number): number {
+  if (probability <= 0 || probability >= 1) return 0;
+  const letters = [...words.toLowerCase()].filter((ch) => LEET_MAP[ch]).length;
+  return -letters * (probability * Math.log2(probability) + (1 - probability) * Math.log2(1 - probability));
 }
 
 export function calcPassphraseEntropy(poolSize: number, wordCount: number): number {
@@ -142,6 +146,7 @@ export function generateMemorable(
   const possibleNumbers = Array.from({ length: 1000 }, () => secureRandInt(100000, 999999));
   const number = String(selectTopN(possibleNumbers, numberScore));
 
+  const leetBits = leet ? calcLeetBits(word13 + word8, leetAmt / 100) : 0;
   if (leet) {
     word13 = leetify(word13, leetAmt / 100);
     word8 = capitalize(leetify(word8, leetAmt / 100));
@@ -159,7 +164,7 @@ export function generateMemorable(
   ];
 
   const full = segments.map((s) => s.text).join('');
-  const entropy = calcMemorableEntropy(pool13, pool8, full.length, leet);
+  const entropy = calcMemorableEntropy(pool13, pool8, leetBits);
 
   return { segments, full, entropy };
 }

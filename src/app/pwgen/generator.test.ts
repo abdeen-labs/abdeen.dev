@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  calcLeetBits,
+  calcMemorableEntropy,
   calcPassphraseEntropy,
   capitalize,
   generateMemorable,
@@ -52,6 +54,17 @@ describe('entropy', () => {
   test('passphrase entropy is log2(pool) * words, rounded', () => {
     expect(calcPassphraseEntropy(7776, 5)).toBe(65);
     expect(calcPassphraseEntropy(2048, 4)).toBe(44);
+  });
+
+  test('memorable entropy counts the random choices, not the length', () => {
+    // The shipped common-words list has 10 thirteen-letter and 896 eight-letter words.
+    expect(calcMemorableEntropy(10, 896)).toBe(36);
+  });
+
+  test('letter swaps add up to one bit per mapped letter, and none when certain', () => {
+    expect(calcLeetBits('leet', 0.5)).toBe(4);
+    expect(calcLeetBits('leet', 1)).toBe(0);
+    expect(calcLeetBits('leet', 0)).toBe(0);
   });
 
   test('strength labels at their boundaries', () => {

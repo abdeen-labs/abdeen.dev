@@ -140,7 +140,7 @@ const allTools: CatalogEntry[] = [
   {
     title: "CoverQuad",
     description:
-      "Combines four album covers into a 2×2 square PNG for playlists, using uploaded images or Cover Art Archive search.",
+      "Brings back the classic 2×2 album-art playlist cover that Apple killed off. Drop in four covers, get one crisp square PNG.",
     href: "/coverquad",
     meta: "/coverquad",
     privacy:
