@@ -6,7 +6,7 @@ import RegexTester from './RegexTester';
 export const metadata: Metadata = pageMetadata({
   title: 'Regex Tester',
   description:
-    'Test regular expressions live against sample text—with match highlighting, capture group breakdowns, find-and-replace previews, and a quick syntax reference.',
+    'Test regular expressions against sample text with live match highlighting, capture groups, replacement previews, and a syntax reference.',
   shareDescription:
     'Test a regular expression against sample text with live matches, capture groups, and a replacement preview.',
   path: '/regex',

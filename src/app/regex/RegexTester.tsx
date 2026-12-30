@@ -106,10 +106,10 @@ const CHEATSHEET = [
   {
     title: 'Flags',
     items: [
-      { pattern: 'g', desc: 'Global \u2014 find all matches' },
+      { pattern: 'g', desc: 'Global: find all matches' },
       { pattern: 'i', desc: 'Case insensitive' },
-      { pattern: 'm', desc: 'Multiline \u2014 ^ and $ match per line' },
-      { pattern: 's', desc: 'Dotall \u2014 . matches newlines too' },
+      { pattern: 'm', desc: 'Multiline: ^ and $ match per line' },
+      { pattern: 's', desc: 'Dotall: . matches newlines' },
     ],
   },
 ] as const;
@@ -189,7 +189,7 @@ export default function RegexTester() {
 
     const timer = window.setTimeout(() => {
       if (requestIdRef.current !== id) return;
-      // Pattern is still running — kill the worker and report it
+      // Pattern is still running: terminate the worker and report it
       worker.terminate();
       workerRef.current = null;
       setResult({ key, matches: [], replaceResult: '', timedOut: true });
@@ -242,7 +242,7 @@ export default function RegexTester() {
     <div className="flex flex-col gap-7">
       {/* Two-pane: inputs | live results */}
       <div className="grid gap-7 lg:grid-cols-2 lg:gap-9">
-        {/* LEFT — inputs */}
+        {/* Left: inputs */}
         <div className="flex min-w-0 flex-col gap-5">
           <div className="flex flex-col gap-2">
             <label htmlFor="regex-pattern" className="field-label">Pattern</label>
@@ -329,7 +329,7 @@ export default function RegexTester() {
           </div>
         </div>
 
-        {/* RIGHT — live results */}
+        {/* Right: live results */}
         <div className="lg:pl-9">
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
@@ -355,11 +355,12 @@ export default function RegexTester() {
                 <span className="abd-alarm-chip">Timed out</span>
                 <div className={styles.faultBody}>
                   <span className={styles.faultLine}>
-                    This pattern took too long.
+                    Pattern timed out.
                   </span>
                   <span className={styles.faultDetail}>
-                    Stopped after {MATCH_TIMEOUT_MS} ms—looks like catastrophic
-                    backtracking on this input. Try tightening your quantifiers.
+                    Stopped after {MATCH_TIMEOUT_MS} ms due to excessive
+                    backtracking on this input. Simplify nested or overlapping
+                    quantifiers.
                   </span>
                 </div>
               </div>
@@ -392,7 +393,7 @@ export default function RegexTester() {
         </div>
       </div>
 
-      {/* Cheatsheet — full width */}
+      {/* Cheatsheet (full width) */}
       <div className="flex flex-col">
         <button
           className="btn btn-ghost btn-block"

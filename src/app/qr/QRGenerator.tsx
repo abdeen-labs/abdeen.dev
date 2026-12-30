@@ -213,7 +213,7 @@ export default function QRGenerator() {
 
   return (
     <div className="grid w-full gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-10">
-      {/* LEFT — controls */}
+      {/* Left: controls */}
       <div className="flex min-w-0 flex-col gap-5">
         {/* Type selector */}
         <div
@@ -355,7 +355,7 @@ export default function QRGenerator() {
           Generate QR code
         </button>
 
-        {/* Validation notice — the alarm chip names the state; the sentence
+        {/* Validation notice: the alarm chip names the state; the sentence
             stays on ink. */}
         {error && (
           <div role="alert" className="flex items-baseline gap-3">
@@ -507,7 +507,7 @@ export default function QRGenerator() {
         </div>
       </div>
 
-      {/* RIGHT — preview */}
+      {/* Right: preview */}
       <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <span className="micro-label">Preview</span>
@@ -520,7 +520,7 @@ export default function QRGenerator() {
               />
               {!generated && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-plate border border-rule px-6 text-center font-mono text-control text-ink-dim">
-                  Fill in the fields and hit Generate to preview your code.
+                  Fill in the fields and select Generate QR code to preview your code.
                 </div>
               )}
             </div>

@@ -5,18 +5,17 @@ import { entryEnabled } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import SafeStay from "./SafeStay";
 
-// Toggled via `enabled` on the /safestay entry in src/lib/catalog.ts, which
-// also drives the homepage index, footer, sitemap, and JSON-LD at once.
-// (The layout keywords list keeps two SafeStay terms commented separately.)
+// Toggled via `status: "retired"` on the /safestay entry in src/lib/catalog.ts,
+// which drives the homepage index, footer, sitemap, and JSON-LD at once.
 const ENABLED = entryEnabled("/safestay");
 
 export const metadata: Metadata = ENABLED
   ? pageMetadata({
     title: "SafeStay Scanner",
     description:
-      "Network inspection CLI for rentals. One command installs it; the scan maps the local WiFi by ARP, resolves MAC vendors against a curated camera OUI table, and probes camera-class ports. A built-in guide covers the physical sweep no scan replaces.",
+      "Command-line network scanner for short-term rentals. Maps the local WiFi via ARP, checks MAC vendors against a camera OUI table, probes camera ports, and includes a physical-sweep guide.",
     shareDescription:
-      "CLI that inspects rental WiFi for camera-class devices: ARP scan, MAC vendor lookup, port detection, and a physical-sweep guide. Runs on your machine.",
+      "Command-line scanner that checks rental WiFi for network cameras using ARP, MAC vendor lookup, and port probes, with a physical-sweep guide.",
     path: "/safestay",
   })
   : { robots: { index: false, follow: false } };
@@ -29,7 +28,7 @@ export default function SafeStayPage() {
       eyebrow="REF / SAFESTAY"
       currentPath="/safestay"
       title="SafeStay Scanner"
-      description="Network inspection CLI for rentals. Scans the local WiFi, resolves MAC vendors, and flags camera-class devices. Pairs with a physical sweep for what a scan cannot see."
+      description="Command-line network scanner for short-term rentals. Maps local WiFi devices, resolves MAC vendors, flags camera ports, and includes a physical-sweep guide."
     >
       <SafeStay />
     </ToolPageShell>

@@ -13,7 +13,7 @@ const PHYSICAL_CHECK = [
     area: "Obvious spots",
     items: [
       "Smoke detectors, especially ones mounted unusually low or aimed at the bed",
-      "Air purifiers, alarm clocks, picture frames, mirrors, decorative plants",
+      "Air purifiers, alarm clocks, picture frames, mirrors, and decorative plants",
       "USB chargers and power adapters placed near the bed or shower",
       "Vents, speakers, and any object with a small dark dot the size of a pencil tip",
     ],
@@ -22,7 +22,7 @@ const PHYSICAL_CHECK = [
     area: "Flashlight sweep",
     items: [
       "Turn off the lights and close the curtains",
-      "Sweep a flashlight — the phone torch works — slowly across surfaces at eye level",
+      "Sweep a flashlight (your phone flashlight works) slowly across surfaces at eye level",
       "A camera lens returns a sharp, repeatable glint, unlike glass or metal",
       "Inspect any glint up close: lift, twist, or unscrew the object if you can",
     ],
@@ -33,13 +33,13 @@ const PHYSICAL_CHECK = [
       "Open your phone's front-facing camera; most rear cameras filter IR",
       "Turn the room lights off and point it at smoke detectors, vents, clocks, and frames",
       "Night-vision cameras emit faint purple-white dots invisible to the eye but visible to the sensor",
-      "Steady IR dots from an object that should not have a camera are a finding — document it",
+      "Steady IR dots from an object that should not have a camera are a finding; document it",
     ],
   },
   {
     area: "Off-network cameras",
     items: [
-      "4G/LTE cameras carry their own SIM and bypass the host network entirely — SafeStay cannot see them",
+      "4G/LTE cameras carry their own SIM and bypass the host network, so SafeStay cannot see them",
       "Look for an unexplained second power cable or a small antenna nub",
       "SD-card recorders store video locally and need no network at all",
       "Document any device you cannot explain before touching it further",
@@ -136,8 +136,8 @@ export default function SafeStay() {
         <p className="text-body text-ink-secondary">
           SafeStay inspects the WiFi network you are on. It maps devices with
           an ARP scan, resolves each MAC against a curated table of camera
-          manufacturers, probes camera-class ports (RTSP, ONVIF, Tuya P2P,
-          MQTT-TLS, known debug backdoors), and assigns each device a risk
+          manufacturers, probes camera ports (RTSP, ONVIF, Tuya P2P,
+          MQTT-TLS, and known debug backdoors), and assigns each device a risk
           level. A built-in guide covers the physical sweep for the cameras no
           network scan can see.
         </p>
@@ -203,7 +203,7 @@ export default function SafeStay() {
                 </span>
                 {"sudo safestay"}
                 <span className="muted">
-                  {"   # full scan — raw ICMP fills the ARP cache"}
+                  {"   # full scan (raw ICMP fills the ARP cache)"}
                 </span>
                 {"\n"}
                 <span className="prompt" aria-hidden="true">
@@ -211,7 +211,7 @@ export default function SafeStay() {
                 </span>
                 {"safestay"}
                 <span className="muted">
-                  {"        # unprivileged — TCP and UDP probes only"}
+                  {"        # unprivileged (TCP and UDP probes only)"}
                 </span>
               </code>
             </pre>
@@ -273,8 +273,8 @@ export default function SafeStay() {
               {lookupResult.risk === "high" && (
                 <>
                   <p className="font-mono text-control font-medium text-ink-primary">
-                    <span className="abd-warning"><Icon name="warning-triangle" />Camera vendor match</span>{" "}
-                    — {lookupResult.vendor}
+                    <span className="abd-warning"><Icon name="warning-triangle" />Camera vendor match</span>:{" "}
+                    {lookupResult.vendor}
                   </p>
                   <p className="mt-2 text-body text-ink-dim">
                     This prefix is registered to a camera manufacturer. Check
@@ -285,11 +285,11 @@ export default function SafeStay() {
               {lookupResult.risk === "medium" && (
                 <>
                   <p className="font-mono text-control font-medium text-ink-primary">
-                    Chipset vendor match — {lookupResult.vendor}
+                    Chipset vendor match: {lookupResult.vendor}
                   </p>
                   <p className="mt-2 text-body text-ink-dim">
                     This chipset is used in cameras and other IoT devices.
-                    Check whether the device also exposes camera-class ports.
+                    Check whether the device also exposes camera ports.
                   </p>
                 </>
               )}
@@ -318,8 +318,8 @@ export default function SafeStay() {
           A network scan misses a whole class of devices: cameras on a
           separate VLAN, cameras with their own 4G SIM, SD-card recorders that
           never touch the network, and everything an AP-isolated network
-          hides. Run this sweep in every rental — it takes about 60 seconds
-          and needs only your phone.
+          hides. Run this sweep in every rental. It takes about 60 seconds and
+          needs only your phone.
         </p>
 
         <div className="flex flex-col gap-6">
@@ -382,8 +382,8 @@ export default function SafeStay() {
       {/* ── Disclaimer ── */}
       <section className="flex flex-col gap-4">
         <p className="text-body text-ink-dim">
-          Hobby project. MIT-licensed, provided AS IS — no warranty, no
-          liability, not legal advice. Detection is heuristic: false positives
+          Hobby project. MIT-licensed and provided as is, with no warranty, no
+          liability, and no legal advice. Detection is heuristic: false positives
           and false negatives are expected. Network scanning may be illegal
           where you are; confirming you are authorized is on you.
         </p>

@@ -106,7 +106,7 @@ export default function TwoFactorQR() {
 
   return (
     <div className="grid w-full gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-10">
-      {/* LEFT — form */}
+      {/* Left: form */}
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="twofa-type" className="field-label">Type</label>
@@ -199,7 +199,7 @@ export default function TwoFactorQR() {
         <div className="disclosure" data-open={showAdvanced}>
           <div className={`disclosure-inner ${styles.advancedPanelInner}`}>
             <p className={styles.advancedNote}>
-              Heads up: Google Authenticator ignores these advanced settings, though apps like Yubico Authenticator respect them.
+              Google Authenticator ignores these settings. Apps such as Yubico Authenticator support them.
             </p>
             <div className="flex flex-col gap-2">
               <label htmlFor="twofa-algorithm" className="field-label">Algorithm</label>
@@ -270,7 +270,7 @@ export default function TwoFactorQR() {
         </div>
       </div>
 
-      {/* RIGHT — QR preview */}
+      {/* Right: QR preview */}
       <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <span className="micro-label">Preview</span>
@@ -304,11 +304,11 @@ export default function TwoFactorQR() {
               </>
             ) : (
               <div className={styles.placeholder}>
-                Type in a secret and a label to generate your QR code.
+                Enter a secret and a label to generate a QR code.
               </div>
             )}
           </div>
-          <span className="micro-label">Your secret stays in this browser and is never saved or sent.</span>
+          <span className="micro-label">Your secret stays in this browser.</span>
         </div>
       </div>
     </div>

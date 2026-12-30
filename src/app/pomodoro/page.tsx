@@ -6,9 +6,9 @@ import PomodoroTimer from './PomodoroTimer';
 export const metadata: Metadata = pageMetadata({
   title: 'Pomodoro Timer',
   description:
-    'A clean, no-nonsense Pomodoro timer. Set your work and break lengths, start the clock, and keep track of your finished sessions.',
+    'Browser Pomodoro timer with custom work and break durations and a running count of completed sessions.',
   shareDescription:
-    'Interval timer with work and break durations and a running session tally.',
+    'Pomodoro timer with custom work and break durations and a running session count.',
   path: '/pomodoro',
 });
 
@@ -18,7 +18,7 @@ export default function PomodoroPage() {
       eyebrow="REF / POMODORO"
       currentPath="/pomodoro"
       title="Pomodoro Timer"
-      description="Interval timer for focused work. Set work and break durations, start the countdown, and count completed sessions."
+      description="Set work and break durations, start the countdown, and track completed sessions."
     >
       <PomodoroTimer />
     </ToolPageShell>

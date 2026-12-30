@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Tools",
-  description: "Small, focused browser tools from Abdeen Labs.",
+  description: "Browser utilities from Abdeen Labs that run without an account.",
   path: "/tools",
 });
 
@@ -16,8 +16,8 @@ export default function ToolsPage() {
       <header className="registry-intro motion-block">
         <div>
           <span className="page-kicker">Tools</span>
-          <h1>Small, sharp browser tools.</h1>
-          <p>Quick utilities that run right in your browser. No logins, no popups—just pick one and use it.</p>
+          <h1>Browser tools.</h1>
+          <p>Single-purpose utilities that run in your browser with no account required.</p>
         </div>
       </header>
 

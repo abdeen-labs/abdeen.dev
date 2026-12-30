@@ -21,7 +21,7 @@ const MODE_LABELS: Record<Mode, string> = {
 const RING_RADIUS = 120;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-// One shared context — browsers cap concurrent AudioContexts, so creating a
+// One shared context: browsers cap concurrent AudioContexts, so creating a
 // new one per beep eventually silences the completion sound.
 let audioCtx: AudioContext | null = null;
 
@@ -78,7 +78,7 @@ export default function PomodoroTimer() {
       return;
     }
 
-    // Count down against a wall-clock end time — a 1s interval decrementing
+    // Count down against a wall-clock end time: a 1s interval decrementing
     // state drifts and stalls entirely when the tab is backgrounded.
     endTimeRef.current = Date.now() + secondsLeft * 1000;
 
@@ -160,7 +160,7 @@ export default function PomodoroTimer() {
         ))}
       </div>
 
-      {/* Readout field — the countdown is red while running and primary
+      {/* Readout field: the countdown is red while running and primary
           ink while idle. */}
       <div className="tool-stage w-full">
         <div className={styles.timerWrap} role="timer" aria-label={`${MODE_LABELS[mode]}: ${minutes} minutes and ${seconds} seconds remaining`}>

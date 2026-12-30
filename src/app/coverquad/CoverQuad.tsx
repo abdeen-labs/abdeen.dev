@@ -77,11 +77,11 @@ export default function CoverQuad() {
     setSearchResults([]);
     setSearchError('');
     setSearching(false);
-    // Hand focus back to the tile that opened the dialog
+    // Hand focus back to the slot that opened the dialog
     if (activeSlot !== null) slotButtonRefs.current[activeSlot]?.focus();
   }, [activeSlot]);
 
-  // The choice dialog has no autofocused field, so focus the overlay —
+  // The choice dialog has no autofocused field, so focus the overlay;
   // otherwise Escape-to-close keydowns never reach it.
   useEffect(() => {
     if (modal === 'choice') overlayRef.current?.focus();
@@ -254,7 +254,7 @@ export default function CoverQuad() {
     try {
       const proxyUrl = `/api/cover-proxy?url=${encodeURIComponent(album.fullArt)}`;
       const { img, objectUrl } = await loadImageFromUrl(proxyUrl);
-      setSlot(slotIndex, { img, objectUrl, label: `${album.title} \u2014 ${album.artist}` });
+      setSlot(slotIndex, { img, objectUrl, label: `${album.title} by ${album.artist}` });
     } catch {
       showSlotError(`${album.title} could not be loaded. Choose another result.`);
     } finally {
@@ -310,7 +310,7 @@ export default function CoverQuad() {
 
   return (
     <div className="grid w-full items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)] lg:gap-10">
-      {/* LEFT — collage */}
+      {/* Left: collage */}
       <div className="flex flex-col gap-3">
         <div className="mx-auto w-full max-w-[460px]">
           <div className={styles.grid}>
@@ -372,11 +372,11 @@ export default function CoverQuad() {
           </p>
         )}
         <p className="text-center font-mono text-control text-ink-dim">
-          Click any tile to upload an image or search for an album (or just drag and drop an image onto a tile).
+          Select any slot to upload an image or search for an album, or drag and drop an image onto a slot.
         </p>
       </div>
 
-      {/* RIGHT — export */}
+      {/* Right: export */}
       <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="flex items-center justify-between">
@@ -404,7 +404,7 @@ export default function CoverQuad() {
             Export PNG
           </button>
           <p className="font-mono text-control text-ink-dim">
-            Fill all four corners to export your PNG.
+            Fill all four slots to export a PNG.
           </p>
         </div>
       </div>
@@ -476,7 +476,7 @@ export default function CoverQuad() {
                       key={album.id}
                       className={styles.searchResult}
                       onClick={() => selectAlbumArt(album)}
-                      title={`${album.title} \u2014 ${album.artist}${album.year ? ` (${album.year})` : ''}`}
+                      title={`${album.title} by ${album.artist}${album.year ? ` (${album.year})` : ''}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

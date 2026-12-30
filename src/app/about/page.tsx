@@ -16,17 +16,17 @@ export default function AboutPage() {
     <div className="site-frame site-frame--wide">
       <section className="about-hero motion-block" aria-labelledby="about-title">
         <div>
-          <span className="page-kicker">About Labs</span>
-          <h1 id="about-title">Built in the open</h1>
+          <span className="page-kicker">About</span>
+          <h1 id="about-title">Abdeen Labs</h1>
           <div className="about-copy">
             <p><ScrambledText>{identity.description}</ScrambledText></p>
-            <p><ScrambledText>{industries.name} is our parent software engineering company. Every app and tool we ship here is upfront about its license, accounts, data storage, and network activity.</ScrambledText></p>
+            <p><ScrambledText>{industries.name} is our parent software engineering company. Each app and tool documents its license, account requirements, data storage, and network activity.</ScrambledText></p>
           </div>
         </div>
         <div className="about-hero__seal" aria-hidden="true"><SealKey size={140} decorative /></div>
       </section>
 
-      {/* Brand plate: live mark, wordmark and positioning line. */}
+      {/* Brand plate: live mark, wordmark, and positioning line. */}
       <section className="about-plate" aria-labelledby="about-plate-title">
         <span className="page-kicker motion-row" id="about-plate-title" style={{ animationDelay: "calc(var(--route-hold) + 120ms)" }}>
           The mark
@@ -39,7 +39,7 @@ export default function AboutPage() {
           <p className="about-plate__line">{identity.positioning}</p>
         </div>
         <div className="about-plate__meta motion-row" style={{ animationDelay: "calc(var(--route-hold) + 260ms)" }}>
-          <span>Mark · Aref Ruqaa 700 · set live</span>
+          <span>Mark · Aref Ruqaa 700</span>
           <span>EST {identity.established}</span>
         </div>
       </section>
@@ -49,14 +49,14 @@ export default function AboutPage() {
           <span className="page-kicker">Record</span>
           <dl className="record-list">
             <div><dt>{identity.established}</dt><dd>Abdeen Labs established.</dd></div>
-            <div><dt>2026</dt><dd>Shipping open-source apps, developer utilities, and experiments in public.</dd></div>
+            <div><dt>2026</dt><dd>Publishing open-source apps, developer utilities, and browser tools.</dd></div>
           </dl>
         </div>
         <div className="motion-row" style={{ animationDelay: "calc(var(--route-hold) + 400ms)" }}>
           <span className="page-kicker">Contact</span>
           <div className="contact-list">
             <a href="mailto:help@abdeen.dev" className="text-link" data-umami-event="email" data-umami-event-location="about">help@abdeen.dev <Icon name="mail" size={16} /></a>
-            <a href="https://github.com/abdeen-labs" target="_blank" rel="noopener noreferrer" className="text-link" data-umami-event="github" data-umami-event-location="about">Issues, on any repository <Icon name="arrow-up-right" size={16} /></a>
+            <a href="https://github.com/abdeen-labs" target="_blank" rel="noopener noreferrer" className="text-link" data-umami-event="github" data-umami-event-location="about">Open an issue on GitHub <Icon name="arrow-up-right" size={16} /></a>
           </div>
         </div>
       </section>

@@ -15,7 +15,7 @@ export default function NotFound() {
         <span className="page-kicker">HTTP 404</span>
         <h1>Nothing here.</h1>
         <p className="not-found__address">abdeen.dev/<span aria-hidden="true" className="redaction-bar" /></p>
-        <p>That page either moved or never existed in the first place.</p>
+        <p>This page may have moved or been removed.</p>
         <div className="not-found__links">
           <Link href="/" className="text-link">Back home <Icon name="arrow-right" size={16} /></Link>
           <Link href="/tools" className="text-link">Tools <Icon name="arrow-right" size={16} /></Link>

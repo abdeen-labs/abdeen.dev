@@ -11,12 +11,12 @@ interface SealKeyProps {
   size?: number;
   /** carbon: one ink on red. mono: inherit the surrounding ink. */
   variant?: "carbon" | "mono";
-  /** Hide from assistive tech when a labelled parent already names it. */
+  /** Hide from assistive tech when a labeled parent already names it. */
   decorative?: boolean;
   className?: string;
 }
 
-/** B · Key — a red outline with a chamfered top-left corner. */
+/** B · Key: a red outline with a chamfered top-left corner. */
 export function SealKey({
   size = 40,
   variant,
@@ -54,7 +54,7 @@ interface SealRoundelProps {
   className?: string;
 }
 
-/** A · Roundel — the exact generated asset in the page's primary ink: chalk on
+/** A · Roundel: the exact generated asset in the page's primary ink: chalk on
  * carbon, carbon on chalk. Never reconstruct its mark, ring type, or baseline
  * in consumer code. */
 export function SealRoundel({

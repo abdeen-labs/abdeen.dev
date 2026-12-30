@@ -49,7 +49,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Yoink",
     description:
-      "Instant-replay clipper for Windows 11. Keeps the last 5 to 600 seconds in memory and saves an MP4 on a hotkey, with separate Game, Comms, and Mic tracks. Includes a clip library, editor, and export to a chosen file size.",
+      "Instant-replay clipper for Windows 11. Keeps the last 5 to 600 seconds in memory and saves an MP4 on a hotkey, with separate Game, Comms, and Mic tracks. Includes a clip library, an editor, and target-size export.",
     href: "https://yoink.abdeen.dev",
     meta: "Windows",
     external: true,
@@ -58,7 +58,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Encore",
     description:
-      "Local voice AI for the Mac. Text to speech, voice cloning, voice design, voice changing, multi-speaker scripts, and transcription, all on your own machine.",
+      "Local voice AI for macOS. Handles text to speech, voice cloning, voice design, voice changing, multi-speaker scripts, and transcription.",
     href: "https://encore.abdeen.dev",
     meta: "macOS",
     external: true,
@@ -67,7 +67,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Espalier",
     description:
-      "A native Git client for the Mac. Keep track of your branches, stage individual lines, and clean up your commits before you push.",
+      "Native Git client for macOS. Tracks branches, stages individual lines, and lets you clean up commits before pushing.",
     href: "https://espalier.abdeen.dev",
     meta: "macOS",
     external: true,
@@ -76,7 +76,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Pocketful",
     description:
-      "Create Apple Wallet passes with an AI agent and send them to your iPhone through Hark. Pocketful is an internal Abdeen Labs tool with public source.",
+      "Apple Wallet pass builder for AI agents. Creates passes and sends them to your iPhone through Hark. An internal Abdeen Labs tool with public source.",
     href: "https://pocketful.abdeen.dev",
     meta: "Apple Wallet",
     external: true,
@@ -85,7 +85,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Hark",
     description:
-      "Send notifications, Live Activities, questions, and Wallet passes to your iPhone through webhooks, REST, or MCP.",
+      "iOS notification client for automations. Sends notifications, Live Activities, questions, and Wallet passes to your iPhone over webhooks, REST, or MCP.",
     href: "https://hark.abdeen.dev",
     meta: "iOS",
     external: true,
@@ -94,7 +94,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "Frost",
     description:
-      "Input locker for macOS. Freezes the keyboard, mouse, and trackpad while the screen stays visible. Unlocks with Touch ID.",
+      "Input locker for macOS. Freezes the keyboard, mouse, and trackpad while the screen stays visible, and unlocks with Touch ID.",
     href: "https://frost.abdeen.dev",
     meta: "macOS",
     external: true,
@@ -112,7 +112,7 @@ const allApps: CatalogEntry[] = [
   {
     title: "SafeStay Scanner",
     description:
-      "Command-line network scanner for short-term rentals. Sweeps the local WiFi, resolves MAC vendors, and flags devices that look like network cameras.",
+      "Command-line network scanner for short-term rentals. Sweeps the local WiFi, resolves MAC vendors, and flags likely network cameras.",
     href: "/safestay",
     meta: "macOS · Linux",
     status: "retired",
@@ -122,13 +122,13 @@ const allApps: CatalogEntry[] = [
       applicationCategory: "SecurityApplication",
       operatingSystem: "macOS, Linux",
       description:
-        "CLI that inspects WiFi networks for hidden cameras: ARP scanning, MAC vendor lookup, and port detection.",
+        "CLI that inspects WiFi networks for hidden cameras using ARP scanning, MAC vendor lookup, and port detection.",
     },
   },
   {
     title: "Strobe",
     description:
-      "Read books and documents one word at a time on iPhone, iPad, and Mac, with adjustable timing, chapter navigation, and searchable full text.",
+      "Speed reader for iPhone, iPad, and Mac. Displays books and documents one word at a time, with adjustable timing, chapter navigation, and full-text search.",
     href: "https://strobefast.app",
     meta: "strobefast.app",
     external: true,
@@ -140,12 +140,12 @@ const allTools: CatalogEntry[] = [
   {
     title: "CoverQuad",
     description:
-      "Brings back the classic 2×2 album-art playlist cover that Apple killed off. Drop in four covers, get one crisp square PNG.",
+      "Combines four album covers into a 2×2 square PNG for playlists, using uploaded images or Cover Art Archive search.",
     href: "/coverquad",
     meta: "/coverquad",
     privacy:
-      "CoverQuad runs in your browser, where your uploads and exports stay. Only album searches go online, sending your query to MusicBrainz and fetching covers from the Cover Art Archive through our proxy.",
-    boundary: "Covers render locally; archive searches use the site proxy.",
+      "Uploads and exports stay in your browser. Album searches send your query to MusicBrainz and fetch cover art from the Cover Art Archive through our proxy.",
+    boundary: "Local image export; album searches use the site proxy.",
     sitemapPriority: 0.8,
     schema: {
       type: "WebApplication",
@@ -156,10 +156,10 @@ const allTools: CatalogEntry[] = [
   {
     title: "Regex Tester",
     description:
-      "Tests a regular expression against sample text with live match highlighting, capture groups, and replacement previews.",
+      "Tests regular expressions against sample text with live match highlighting, capture groups, and replacement previews.",
     href: "/regex",
     meta: "/regex",
-    boundary: "Patterns and sample text stay in this browser.",
+    boundary: "Patterns and sample text stay in your browser.",
     sitemapPriority: 0.9,
     schema: {
       type: "WebApplication",
@@ -170,10 +170,10 @@ const allTools: CatalogEntry[] = [
   {
     title: "Pomodoro Timer",
     description:
-      "Interval timer for focused work with configurable work and break durations and a running session count.",
+      "Counts down work and break intervals with custom durations and a running session count.",
     href: "/pomodoro",
     meta: "/pomodoro",
-    boundary: "Timing and session counts stay in this browser.",
+    boundary: "Timer state and session counts stay in your browser.",
     sitemapPriority: 0.8,
     schema: {
       type: "WebApplication",
@@ -184,10 +184,10 @@ const allTools: CatalogEntry[] = [
   {
     title: "Password Generator",
     description:
-      "Generates random passwords and diceware passphrases with an entropy estimate for every result.",
+      "Generates memorable passwords and diceware passphrases with an entropy estimate for each result.",
     href: "/pwgen",
     meta: "/pwgen",
-    boundary: "Generation and word lists stay on this device.",
+    boundary: "Passwords and word lists stay in your browser.",
     sitemapPriority: 0.9,
     schema: {
       type: "WebApplication",
@@ -198,10 +198,10 @@ const allTools: CatalogEntry[] = [
   {
     title: "2FA QR Generator",
     description:
-      "Converts TOTP and HOTP secrets or otpauth links into authenticator-ready QR codes.",
+      "Converts TOTP and HOTP secrets or otpauth URIs into scannable QR codes for authenticator apps.",
     href: "/2fa",
     meta: "/2fa",
-    boundary: "Secrets and QR rendering stay on this device.",
+    boundary: "Secrets and QR codes stay in your browser.",
     sitemapPriority: 0.8,
     schema: {
       type: "WebApplication",
@@ -212,10 +212,10 @@ const allTools: CatalogEntry[] = [
   {
     title: "QR Generator",
     description:
-      "Renders customizable QR codes for links, WiFi, email, and phone, then exports them as images.",
+      "Creates styled QR codes for links, WiFi networks, email, and phone numbers, and exports them as PNG images.",
     href: "/qr",
     meta: "/qr",
-    boundary: "Content and QR rendering stay on this device.",
+    boundary: "Inputs and QR codes stay in your browser.",
     sitemapPriority: 0.9,
     schema: {
       type: "WebApplication",
@@ -242,7 +242,7 @@ const allTools: CatalogEntry[] = [
 
 const isLive = (entry: CatalogEntry) => entry.status !== "retired";
 
-/** Live entries only — what the site actually shows and indexes. */
+/** Live entries only: what the site shows and indexes. */
 export const apps: CatalogEntry[] = allApps.filter(isLive);
 export const tools: CatalogEntry[] = allTools.filter(isLive);
 

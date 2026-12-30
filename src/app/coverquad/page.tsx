@@ -6,9 +6,9 @@ import CoverQuad from './CoverQuad';
 export const metadata: Metadata = pageMetadata({
   title: 'CoverQuad',
   description:
-    'Apple killed off the classic 2×2 album-art playlist cover, so we brought it back. Drop in four album covers—or search the Cover Art Archive—and export a single square PNG up to 3000 px.',
+    'Combine four album covers into a 2×2 square PNG for playlists, up to 3000 px. Upload local image files or search the Cover Art Archive.',
   shareDescription:
-    'Rebuild the classic 2×2 playlist cover. Four covers in, one square PNG out at up to 3000 px.',
+    'Combine four album covers into a 2×2 square PNG up to 3000 px.',
   path: '/coverquad',
 });
 
@@ -20,7 +20,7 @@ export default function CoverQuadPage() {
       currentPath="/coverquad"
       title="CoverQuad"
       description={
-        'Apple retired the 2×2 playlist cover. CoverQuad rebuilds it: four covers in, one square PNG out at up to 3000 px. Upload files or search the Cover Art Archive.'
+        'Combine four album covers into a 2×2 square PNG at up to 3000 px. Upload image files or search the Cover Art Archive.'
       }
     >
       <CoverQuad />

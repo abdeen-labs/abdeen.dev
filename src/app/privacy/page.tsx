@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <section className="privacy-details motion-block" aria-labelledby="privacy-tools-title">
         <h2 id="privacy-tools-title">Browser tools</h2>
         <p className="privacy-details__lead">
-          The browser tools run in your browser, and what you put in them stays there, except as listed below.
+          Each tool runs in your browser and keeps your inputs local, except as listed below.
         </p>
         <div className="privacy-details__list">
           {tools

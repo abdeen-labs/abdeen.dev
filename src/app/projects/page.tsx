@@ -194,7 +194,7 @@ export default function ProjectsPage() {
       <header className={`${styles.intro} motion-block`}>
         <span className="page-kicker">Abdeen Labs</span>
         <h1>Projects<span>.</span></h1>
-        <p>Apps, utilities, and experiments we wanted to exist.</p>
+        <p>Desktop apps, mobile apps, and utilities from Abdeen Labs, including retired releases.</p>
       </header>
 
       <section className={styles.wall} aria-label="Projects">

@@ -123,7 +123,7 @@ export default function PasswordGenerator() {
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       // Don't hijack keys aimed at an interactive element (button, link,
-      // the copyable result, form fields) — Space there activates it instead.
+      // the copyable result, form fields); Space there activates it instead.
       const target = e.target as HTMLElement | null;
       if (target?.closest('button, a, input, textarea, select, [role="button"]')) return;
       if (e.code === 'Space') {
@@ -178,7 +178,7 @@ export default function PasswordGenerator() {
 
   return (
     <div className="grid w-full gap-7 lg:grid-cols-2 lg:gap-10">
-      {/* LEFT — controls */}
+      {/* Left: controls */}
       <div className="flex min-w-0 flex-col gap-5">
         {/* Mode selector */}
         <div
@@ -204,7 +204,7 @@ export default function PasswordGenerator() {
 
         {/* Controls */}
         <div className={styles.controls}>
-          {/* Separator — shared */}
+          {/* Separator (shared) */}
           <div className={styles.controlRow}>
             <span className={styles.controlLabel}>Separator</span>
             <div
@@ -338,7 +338,7 @@ export default function PasswordGenerator() {
         </div>
       </div>
 
-      {/* RIGHT — result */}
+      {/* Right: result */}
       <div className="lg:pl-10">
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <div className="flex items-center justify-between gap-3">
@@ -349,7 +349,7 @@ export default function PasswordGenerator() {
             </div>
           </div>
 
-          {/* Primary password display — fresh output, shown plainly */}
+          {/* Primary password display */}
           {selected && (
             <div className={`tool-stage ${styles.result}`}>
               <div className={styles.passwordSegments}>
@@ -365,7 +365,7 @@ export default function PasswordGenerator() {
             </div>
           )}
 
-          {/* Strength — neutral meter fill; the word carries the state */}
+          {/* Strength: neutral meter fill; the word carries the state */}
           {strength && (
             <div className="flex w-full items-center gap-3">
               <div className="meter">
@@ -400,7 +400,7 @@ export default function PasswordGenerator() {
             {copyFailed && (
               <span className={styles.copyFault}>
                 <span className="abd-alarm-chip">Copy failed</span>
-                Couldn&apos;t copy. Select the password and copy it manually.
+                Could not copy automatically. Select the password and copy it manually.
               </span>
             )}
           </div>

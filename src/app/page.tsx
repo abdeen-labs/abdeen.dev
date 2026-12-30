@@ -20,7 +20,7 @@ const SPOTLIGHT_IMAGES: Record<string, { src: string; width: number; height: num
     src: "/projects/encore.webp",
     width: 1180,
     height: 780,
-    alt: "Encore Studio with a script, voice settings and recorded takes",
+    alt: "Encore Studio with a script, voice settings, and recorded takes.",
   },
 };
 
@@ -32,8 +32,8 @@ export default function HomePage() {
     <div className="site-frame site-frame--wide">
       <section className="home-hero motion-block" aria-labelledby="home-title">
         <div className="home-hero__copy">
-          <h1 id="home-title">Software that stays yours.</h1>
-          <p>Apps and open-source tools with clear privacy boundaries. See what runs on your device and what leaves it.</p>
+          <h1 id="home-title">Open-source apps and browser tools.</h1>
+          <p>Software from Abdeen Labs. Each release states what runs on your device, what goes online, and why.</p>
         </div>
         <div className="home-hero__seal" aria-hidden="true">
           <SealKey size={144} decorative />
@@ -61,10 +61,10 @@ export default function HomePage() {
           <div className="project-spotlight__copy">
             <h2>{spotlight.title}</h2>
             <p>{spotlight.title === "Encore"
-                ? "Write a script, generate voices and transcribe audio entirely on your Mac."
+                ? "Write a script, generate voices, and transcribe audio on your Mac."
                 : spotlight.description}</p>
             <EntryLink item={spotlight} className="text-link project-spotlight__link">
-              Explore {spotlight.title}
+              {spotlight.external ? `Visit ${spotlight.title}` : `View ${spotlight.title}`}
               <Icon name={spotlight.external ? "arrow-up-right" : "arrow-right"} size={16} />
             </EntryLink>
           </div>

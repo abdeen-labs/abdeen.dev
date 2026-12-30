@@ -67,7 +67,7 @@ export function buildJsonLd() {
         "@id": `${SITE_URL}/#collection`,
         name: "Apps and tools",
         description:
-          "Apps and small tools from Abdeen Labs, with clear privacy details for each product.",
+          "Apps and browser tools from Abdeen Labs, with privacy details for each product.",
         url: SITE_URL,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: [...tools, ...apps]
